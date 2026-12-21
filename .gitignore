@@ -26,3 +26,6 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+
+# Planning notes stay local
+client/FRONTEND_PLAN.md

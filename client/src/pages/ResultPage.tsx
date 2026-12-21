@@ -68,7 +68,7 @@ export default function ResultPage() {
   if (failed) {
     return (
       <Container>
-        <ErrorState message="We couldn't work out your one buy." onRetry={retry} />
+        <ErrorState message="We couldn't work out your staple." onRetry={retry} />
         {back}
       </Container>
     )
