@@ -1,0 +1,36 @@
+// Mirrors the data model in project.md. Swap for shared/ zod types once they exist.
+export type Category = "top" | "bottom" | "shoes" | "layer"
+export type Fit = "slim" | "regular" | "relaxed" | "oversized"
+export type Source = "catalog" | "sample" | "user"
+
+export interface Item {
+  id: string
+  source: Source
+  name: string
+  category: Category
+  colour: string
+  fit: Fit
+  formality: 1 | 2 | 3 | 4 | 5
+  occasions: string[]
+  image_url: string
+}
+
+export interface Outfit {
+  combo_key: string
+  top: Item
+  bottom: Item
+  shoes: Item
+  layer?: Item
+  why?: string
+  occasions?: string[] // occasions all the pieces share, set by the engine
+}
+
+export interface Pick {
+  item: Item
+  adds: number // exact count from the engine; never computed in the client
+  outfits: Outfit[]
+}
+
+export interface Recommendation {
+  picks: Pick[] // top 3
+}

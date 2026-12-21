@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Staple design system (editorial)
+  Flat charcoal page, light type, colour only in the cards. Inter Tight for statements, Geist Mono for the fine print,
+  {braces} for section labels. Colour comes from the clothes, so the interface stays quiet.
+*/
+@theme inline {
+  --font-heading: "Inter Tight Variable", system-ui, sans-serif;
+  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-peach: var(--peach);
+  --color-sand: var(--sand);
+  --color-faint: var(--faint);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 9999px;
+
+  /* type scale: 13 / 16 / 20 / 36 / 72, plus the sticker number */
+  --text-label: 13px;
+  --text-label--line-height: 1.3;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.35;
+  --text-title: 36px;
+  --text-title--line-height: 1.05;
+  --text-display: 72px;
+  --text-display--line-height: 0.95;
+}
+
+:root {
+  --ink: #f2f1ee; /* type colour on the charcoal page */
+  --background: #1c1c1c;
+  --foreground: #f2f1ee;
+  --surface: #262626;
+  --panel: #262626;
+  --card: #262626;
+  --card-foreground: #f2f1ee;
+  --popover: #262626;
+  --popover-foreground: #f2f1ee;
+  --primary: #f2f1ee;
+  --primary-foreground: #111111;
+  --secondary: #2e2e2e;
+  --secondary-foreground: #f2f1ee;
+  --muted: #2e2e2e;
+  --muted-foreground: #a9a9a5;
+  --accent: #2e2e2e;
+  --accent-foreground: #f2f1ee;
+  --destructive: #b3261e;
+  --border: rgba(255, 255, 255, 0.18);
+  --input: rgba(255, 255, 255, 0.3);
+  --ring: #f2f1ee;
+  --radius: 20px;
+  --peach: #f4e8dd;
+  --sand: #e3c8a4;
+  --faint: #6b6b67; /* inactive giant type, large text only */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-normal tracking-tight;
+  }
+}
+
+/* Fine print: mono, small, sentence case. */
+@utility mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sway {
+  20% {
+    transform: rotate(4deg);
+  }
+  45% {
+    transform: rotate(-3deg);
+  }
+  70% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
