@@ -1,0 +1,28 @@
+# Only client/ and server/ are tracked. Everything else at the root is ignored.
+/*
+!/client/
+!/server/
+!/.gitignore
+
+# Dependencies and build output, anywhere inside client/ or server/
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs and editor / OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
