@@ -36,6 +36,8 @@ export function AddClothesDrawer() {
 
   const editing = items.find((i) => i.id === editingId) ?? null
   const full = items.length + uploading >= MAX_ITEMS
+  // A top and a bottom are enough to start; shoes can be the first thing ATE recommends.
+  const ready = items.some((i) => i.category === "top") && items.some((i) => i.category === "bottom")
 
   const onFiles = async (files: FileList | null) => {
     if (!files) return
@@ -94,16 +96,16 @@ export function AddClothesDrawer() {
   return (
     <Drawer open={addOpen} onOpenChange={setAddOpen} showSwipeHandle>
       <DrawerContent className="mx-auto max-w-lg lg:max-w-2xl">
-        <DrawerHeader className="text-left">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <DrawerTitle className="text-left text-[28px] leading-none uppercase">Add clothes</DrawerTitle>
-              <DrawerDescription className="mono text-left">Photos are deleted after 24 hours.</DrawerDescription>
-            </div>
-            <p className="text-body font-medium tabular-nums" aria-live="polite">
-              {items.length} of {MAX_ITEMS}
+        <DrawerHeader className="gap-1.5 px-4 pt-1 pb-3 text-left">
+          <div className="flex items-start justify-between gap-3">
+            <DrawerTitle className="text-left text-[19px] leading-[1.1] uppercase sm:text-[24px]">What clothes do you already own?</DrawerTitle>
+            <p className="mono shrink-0 rounded-full border border-ink/40 px-2.5 py-1 leading-none tabular-nums" aria-live="polite">
+              {items.length}/{MAX_ITEMS}
             </p>
           </div>
+          <DrawerDescription className="mono text-left text-[12px] leading-snug text-muted-foreground sm:text-[13px]">
+            A top and a bottom is enough to start. Photos are deleted after 24 hours.
+          </DrawerDescription>
         </DrawerHeader>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4">
@@ -140,10 +142,10 @@ export function AddClothesDrawer() {
         </div>
 
         <DrawerFooter className="grid grid-cols-2 gap-3">
-          <Button size="lg" variant="brand" disabled={items.length === 0} onClick={() => go("/result")}>
-            Find my staple
+          <Button size="lg" variant="brand" disabled={!ready} onClick={() => go("/result")}>
+            Find my missing piece
           </Button>
-          <Button size="lg" variant="outline" disabled={items.length === 0} onClick={() => go("/staples")}>
+          <Button size="lg" variant="outline" disabled={!ready} onClick={() => go("/staples")}>
             All staples
           </Button>
         </DrawerFooter>

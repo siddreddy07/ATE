@@ -4,12 +4,13 @@ import type { Pick } from "@/types"
 
 interface Props {
   pick: Pick
-  count: number // pieces in the wardrobe
   onEdit: () => void
 }
 
 // "Buy the [photo] olive overshirt. [4] new outfits." The number is the engine's value.
-export function ResultHeadline({ pick, count, onEdit }: Props) {
+export function ResultHeadline({ pick, onEdit }: Props) {
+  // Examples of the user's own clothes that work with the new piece, taken from the outfits that prove it.
+  const own = [...new Map(pick.outfits.flatMap((o) => [o.top, o.bottom, o.shoes]).filter((p) => p.id !== pick.item.id && p.source !== "catalog").map((p) => [p.id, p.name])).values()].slice(0, 3)
   return (
     <section className="px-4 pt-12 pb-14 text-center lg:pt-20 lg:pb-24">
       <h1 className="mx-auto max-w-6xl text-[36px] leading-[1.12] tracking-tight uppercase lg:text-[88px] lg:leading-[1.05]">
@@ -21,7 +22,7 @@ export function ResultHeadline({ pick, count, onEdit }: Props) {
         </span>
       </h1>
       <div className="mt-8 flex flex-col items-center gap-4 lg:mt-12">
-        <p className="mono text-muted-foreground">{`Based on your ${count} ${count === 1 ? "piece" : "pieces"}.`}</p>
+        <p className="mono text-muted-foreground">{own.length ? `New piece to buy. It works with your ${own.map((n) => n.toLowerCase()).join(", ")}.` : "New piece to buy, based on the clothes you already own."}</p>
         <Button size="lg" variant="outline" className="hidden lg:inline-flex" onClick={onEdit}>
           Edit my clothes ↗
         </Button>

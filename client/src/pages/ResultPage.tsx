@@ -68,7 +68,7 @@ export default function ResultPage() {
   if (failed) {
     return (
       <Container>
-        <ErrorState message="We couldn't work out your staple." onRetry={retry} />
+        <ErrorState message="We couldn't find your missing piece." onRetry={retry} />
         {back}
       </Container>
     )
@@ -81,22 +81,32 @@ export default function ResultPage() {
     )
   }
 
+  if (result.missing?.length) {
+    const names = result.missing.map((c) => (c === "bottom" ? "bottoms" : c === "top" ? "tops" : c)).join(" and ")
+    return (
+      <Container className="py-10">
+        <EmptyState message={`Add ${names} to start. A top and a bottom is enough.`} />
+        {back}
+      </Container>
+    )
+  }
+
   const picks = result.picks
   const best = picks[selected] ?? picks[0]
 
   return (
     <>
       {best ? (
-        <ResultHeadline key={best.item.id} pick={best} count={items.length} onEdit={() => setAddOpen(true)} />
+        <ResultHeadline key={best.item.id} pick={best} onEdit={() => setAddOpen(true)} />
       ) : null}
       <Container className="space-y-12 pb-16 lg:space-y-16 lg:pb-24">
         {best ? (
           <section className="space-y-5">
-            <SectionLabel>Your picks</SectionLabel>
+            <SectionLabel>Your top 3 picks</SectionLabel>
             <PickResult picks={picks} selected={selected} onSelect={setSelected} />
           </section>
         ) : (
-          <EmptyState message="No piece adds new outfits yet. Try adding more clothes." />
+          <EmptyState message="None of the pieces we picked adds an outfit with your clothes yet. Try adding another item." />
         )}
 
         <section className="space-y-6">
