@@ -5,9 +5,9 @@ import { SectionLabel } from "@/components/SectionLabel"
 import { cardBg, placeholderImage } from "@/lib/placeholder"
 
 const STEPS = [
-  { title: "Add what you own", body: "Photograph up to 8 pieces: tops, bottoms, shoes and layers. Photos are deleted after 24 hours." },
+  { title: "Add what you own", body: "Photograph a few pieces you own. A top and a bottom is enough to start. Photos are deleted after 24 hours." },
   { title: "Check the tags", body: "Set colour, fit, formality and occasions for each piece. You can change any tag any time." },
-  { title: "Buy one piece", body: "We count every outfit a new piece makes possible, then show the one that adds the most." },
+  { title: "Get your top 3", body: "ATE picks the new pieces to buy that work with the most of what you own, and shows your top 3." },
 ]
 
 const STEP_SECONDS = 4.2
