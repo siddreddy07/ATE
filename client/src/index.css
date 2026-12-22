@@ -4,16 +4,26 @@
 @import "@fontsource-variable/inter-tight";
 @import "@fontsource-variable/geist-mono";
 
+@font-face {
+  font-family: "Ethnocentric";
+  src: url("/fonts/ethnocentric.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Staple design system (editorial)
+  ATE design system (editorial)
   Flat charcoal page, light type, colour only in the cards. Inter Tight for statements, Geist Mono for the fine print,
-  {braces} for section labels. Colour comes from the clothes, so the interface stays quiet.
+  plain section labels. Colour comes from the clothes, so the interface stays quiet.
 */
 @theme inline {
   --font-heading: "Inter Tight Variable", system-ui, sans-serif;
   --font-sans: "Inter Tight Variable", system-ui, sans-serif;
+  --font-brand: "Ethnocentric", "Inter Tight Variable", system-ui, sans-serif;
+  --color-brand: var(--brand);
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --color-peach: var(--peach);
   --color-sand: var(--sand);
@@ -85,6 +95,8 @@
   --input: rgba(255, 255, 255, 0.3);
   --ring: #f2f1ee;
   --radius: 20px;
+  --brand: #c0392b; /* ATE forged red: wordmark only */
+  --brand-deep: #8f2418; /* gradient end, a shade darker so the shift stays subtle */
   --peach: #f4e8dd;
   --sand: #e3c8a4;
   --faint: #6b6b67; /* inactive giant type, large text only */
@@ -107,6 +119,53 @@
   h3 {
     @apply font-heading font-normal tracking-tight;
   }
+}
+
+@keyframes gloss-sweep {
+  0% { background-position: 120% 0, 0 0, 0 0; }
+  45%, 100% { background-position: -20% 0, 0 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-brand-gradient,
+  .text-silver-gradient { animation: none; }
+}
+
+/* Wordmark fill: forged red easing into oxblood, kept close in hue on purpose. */
+@utility text-brand-gradient {
+  /* Layers, top first: a moving diagonal shine, a glossy "horizon" (bright top half, darker lower half), then the red gradient. */
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 47%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(100deg, #d4472f 0%, var(--brand) 45%, var(--brand-deep) 100%);
+  background-size: 250% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0, 0 0, 0 0;
+  animation: gloss-sweep 4.5s ease-in-out 1s infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* 3D extrusion: stacked hard drop-shadows step down-right in dark oxblood, then one soft cast shadow.
+     drop-shadow (not text-shadow) because the fill is transparent. Sizes are in em so it scales with the type. */
+  filter: drop-shadow(0.014em 0.014em 0 #7a1f14) drop-shadow(0.028em 0.028em 0 #6a1a11) drop-shadow(0.042em 0.042em 0 #5a160e)
+    drop-shadow(0.056em 0.056em 0 #4a120b) drop-shadow(0.07em 0.07em 0 #3a0e08) drop-shadow(0.09em 0.11em 0.06em rgba(0, 0, 0, 0.55));
+}
+
+/* Tagline fill: polished silver with the same gloss, shine and extruded depth as the wordmark, so the two read as a pair but not a copy. */
+@utility text-silver-gradient {
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.2) 47%, rgba(20, 24, 32, 0.28) 50%, rgba(20, 24, 32, 0) 100%),
+    linear-gradient(100deg, #f4f6fa 0%, #c3c8d2 50%, #8f96a3 100%);
+  background-size: 250% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0, 0 0, 0 0;
+  animation: gloss-sweep 4.5s ease-in-out 1s infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0.014em 0.014em 0 #6b717d) drop-shadow(0.028em 0.028em 0 #565c68) drop-shadow(0.042em 0.042em 0 #444954)
+    drop-shadow(0.056em 0.056em 0 #343842) drop-shadow(0.07em 0.07em 0 #262a32) drop-shadow(0.09em 0.11em 0.06em rgba(0, 0, 0, 0.55));
 }
 
 /* Fine print: mono, small, sentence case. */
