@@ -1,5 +1,4 @@
 import { create } from "zustand"
-import { persist } from "zustand/middleware"
 
 import type { Item, Recommendation } from "@/types"
 
@@ -17,27 +16,26 @@ interface WardrobeState {
   setResult: (result: Recommendation | null) => void
 }
 
-export const useWardrobe = create<WardrobeState>()(
-  persist(
-    (set) => ({
-      sessionId: crypto.randomUUID(),
-      items: [],
-      result: null,
-      addOpen: false,
-      setAddOpen: (addOpen) => set({ addOpen }),
-      setItems: (items) => set({ items }),
-      upsertItem: (item) =>
-        set((s) =>
-          s.items.some((i) => i.id === item.id)
-            ? { items: s.items.map((i) => (i.id === item.id ? item : i)), result: null }
-            : { items: [...s.items, item], result: null }
-        ),
-      removeItem: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id), result: null })),
-      setResult: (result) => set({ result }),
-    }),
-    {
-      name: "staple",
-      partialize: (s) => ({ sessionId: s.sessionId }), // items live on the server for 24h
-    }
-  )
-)
+// Nothing is written to localStorage: the session id lives in memory for the life of the page.
+try {
+  localStorage.removeItem("staple") // clears the id an earlier version saved
+} catch {
+  /* storage unavailable */
+}
+
+export const useWardrobe = create<WardrobeState>()((set) => ({
+  sessionId: crypto.randomUUID(),
+  items: [],
+  result: null,
+  addOpen: false,
+  setAddOpen: (addOpen) => set({ addOpen }),
+  setItems: (items) => set({ items }),
+  upsertItem: (item) =>
+    set((s) =>
+      s.items.some((i) => i.id === item.id)
+        ? { items: s.items.map((i) => (i.id === item.id ? item : i)), result: null }
+        : { items: [...s.items, item], result: null }
+    ),
+  removeItem: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id), result: null })),
+  setResult: (result) => set({ result }),
+}))
