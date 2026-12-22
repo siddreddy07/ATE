@@ -140,7 +140,7 @@ export function AddClothesDrawer() {
         </div>
 
         <DrawerFooter className="grid grid-cols-2 gap-3">
-          <Button size="lg" disabled={items.length === 0} onClick={() => go("/result")}>
+          <Button size="lg" variant="brand" disabled={items.length === 0} onClick={() => go("/result")}>
             Find my staple
           </Button>
           <Button size="lg" variant="outline" disabled={items.length === 0} onClick={() => go("/staples")}>

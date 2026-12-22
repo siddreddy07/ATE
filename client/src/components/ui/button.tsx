@@ -8,6 +8,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        brand:
+          "bg-[linear-gradient(100deg,#d4472f_0%,var(--brand)_45%,var(--brand-deep)_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110 focus-visible:ring-brand/50",
         inverse: "bg-white text-black hover:bg-white/90",
         sand: "bg-sand text-black hover:bg-sand/85",
         outline:
