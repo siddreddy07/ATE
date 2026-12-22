@@ -4,7 +4,7 @@ import mongoose from "mongoose"
 const itemSchema = new mongoose.Schema(
   {
     source: { type: String, enum: ["catalog", "sample", "user"], required: true },
-    session_id: { type: String, index: true }, // random UUID from the browser, only for user items
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true }, // owner, only for user items
     name: { type: String, required: true, trim: true },
     category: { type: String, enum: ["top", "bottom", "shoes", "layer"], required: true },
     colour: { type: String, required: true, lowercase: true, trim: true },
