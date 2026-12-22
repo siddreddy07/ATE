@@ -1,3 +1,4 @@
+import { BRAND } from "@/brand"
 import { InlineCap } from "@/components/InlineCap"
 import { Button } from "@/components/ui/button"
 import type { Pick } from "@/types"
@@ -21,7 +22,8 @@ export function ResultHeadline({ pick, onEdit }: Props) {
           <span className="inline-block rounded-full bg-ink px-[0.28em] text-background tabular-nums">{pick.adds}</span> new outfits.
         </span>
       </h1>
-      <div className="mt-8 flex flex-col items-center gap-4 lg:mt-12">
+      <p className="text-silver-gradient mt-6 inline-block text-[24px] leading-none font-bold tracking-tight sm:text-[32px] lg:mt-10 lg:text-[48px]">{BRAND.tagline}</p>
+      <div className="mt-5 flex flex-col items-center gap-4 lg:mt-8">
         <p className="mono text-muted-foreground">{own.length ? `New piece to buy. It works with your ${own.map((n) => n.toLowerCase()).join(", ")}.` : "New piece to buy, based on the clothes you already own."}</p>
         <Button size="lg" variant="outline" className="hidden lg:inline-flex" onClick={onEdit}>
           Edit my clothes ↗
