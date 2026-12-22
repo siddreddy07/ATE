@@ -52,10 +52,10 @@ export function Footer() {
     <footer className="mt-auto overflow-hidden bg-panel text-foreground">
       <Container className="flex flex-col items-start gap-6 pt-12 lg:flex-row lg:items-end lg:justify-between lg:pt-20">
         <p className="max-w-2xl text-[30px] leading-[1.02] tracking-tight uppercase lg:text-[48px]">
-          Stop buying outfits. Buy the one piece that makes them.
+          Find the one new piece that unlocks the most outfits.
         </p>
         <Button size="lg" variant="brand" onClick={() => setAddOpen(true)}>
-            Try with my clothes ↗
+            Add clothing items ↗
           </Button>
       </Container>
       <div className="mt-10 lg:mt-16">

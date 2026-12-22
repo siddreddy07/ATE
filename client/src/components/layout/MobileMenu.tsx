@@ -75,21 +75,21 @@ export function MobileMenu({ open, onClose, nav, onAdd }: { open: boolean; onClo
       <nav aria-label="Main" className="relative flex-1 overflow-y-auto px-5 pt-4 sm:px-8 sm:pt-8">
         <ul>
           {nav.map((n) => (
-            <li key={n.to} className="relative">
+            <li key={n.to} className="group/item relative">
               <NavLink
                 to={n.to}
                 end
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `group flex items-center justify-between overflow-hidden py-[clamp(10px,2.4vh,22px)] text-[clamp(40px,12vw,88px)] leading-[0.95] tracking-tight uppercase transition-colors active:text-brand ${isActive ? "text-brand" : "text-foreground"}`
+                  `group flex items-center justify-between overflow-hidden py-[clamp(10px,2.4vh,22px)] text-[clamp(40px,12vw,88px)] leading-[0.95] tracking-tight uppercase transition-colors duration-300 hover:text-brand focus-visible:text-brand focus-visible:outline-none active:text-brand ${isActive ? "text-brand" : "text-foreground"}`
                 }
               >
-                <span data-link className="inline-block origin-left">
+                <span data-link className="inline-block origin-left transition-[translate] duration-300 ease-out group-hover:translate-x-3 group-focus-visible:translate-x-3 group-active:translate-x-3">
                   {n.label}
                 </span>
-                <ArrowUpRight aria-hidden className="size-[0.45em] shrink-0 -translate-x-3 opacity-0 transition-all duration-300 group-active:translate-x-0 group-active:opacity-100 group-[.active]:translate-x-0 group-[.active]:opacity-100" strokeWidth={1.5} />
+                <ArrowUpRight aria-hidden className="size-[0.45em] shrink-0 -translate-x-3 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-active:translate-x-0 group-active:opacity-100 group-[.active]:translate-x-0 group-[.active]:opacity-100" strokeWidth={1.5} />
               </NavLink>
-              <span data-rule aria-hidden className="block h-px w-full bg-white/20" />
+              <span data-rule aria-hidden className="block h-px w-full bg-white/20 transition-colors duration-300 group-hover/item:bg-brand group-focus-within/item:bg-brand" />
             </li>
           ))}
         </ul>
@@ -104,7 +104,7 @@ export function MobileMenu({ open, onClose, nav, onAdd }: { open: boolean; onClo
             onAdd()
           }}
         >
-          Try with my clothes
+          Add clothing items
         </Button>
       </div>
     </div>
