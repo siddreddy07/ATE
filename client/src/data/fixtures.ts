@@ -1,6 +1,7 @@
 // Hand-written stand-in for the engine-generated sample result. Same shape as types.ts.
+import { recommendFor } from "@/lib/mockEngine"
 import { placeholderImage } from "@/lib/placeholder"
-import type { Category, Fit, Item, Outfit, Pick, Recommendation } from "@/types"
+import type { Category, Fit, Item, Occasion, Recommendation } from "@/types"
 
 const mk = (
   id: string,
@@ -10,7 +11,7 @@ const mk = (
   colour: string,
   fit: Fit,
   formality: Item["formality"],
-  occasions: string[]
+  occasions: Occasion[]
 ): Item => ({
   id,
   source,
@@ -32,35 +33,5 @@ export const sampleWardrobe: Item[] = [
   mk("s6", "sample", "Black bomber", "layer", "black", "regular", 2, ["casual", "weekend"]),
 ]
 
-const [tee, polo, jeans, chinos, sneakers, bomber] = sampleWardrobe
-
-const loafers = mk("c1", "catalog", "Brown leather loafers", "shoes", "brown", "regular", 3, ["casual", "work"])
-const overshirt = mk("c2", "catalog", "Olive overshirt", "layer", "olive", "relaxed", 2, ["casual", "weekend"])
-const trousers = mk("c3", "catalog", "Beige trousers", "bottom", "beige", "regular", 3, ["casual", "work"])
-
-const outfit = (top: Item, bottom: Item, shoes: Item, layer?: Item, why?: string): Outfit => ({
-  combo_key: [top, bottom, shoes, layer].filter(Boolean).map((i) => i!.id).sort().join("|"),
-  top,
-  bottom,
-  shoes,
-  layer,
-  why,
-})
-
-const pick = (item: Item, outfits: Outfit[], adds: number): Pick => ({ item, adds, outfits })
-
-export const sampleRecommendation: Recommendation = {
-  picks: [
-    pick(
-      loafers,
-      [
-        outfit(tee, chinos, loafers, undefined, "Clean neutrals, one step dressier."),
-        outfit(polo, chinos, loafers, bomber, "Navy and grey keep it quiet and sharp."),
-        outfit(polo, jeans, loafers),
-      ],
-      6
-    ),
-    pick(overshirt, [outfit(tee, jeans, sneakers, overshirt)], 4),
-    pick(trousers, [outfit(polo, trousers, sneakers)], 3),
-  ],
-}
+// The sample result comes from the real engine, so "adds N outfits" is always the engine's own count.
+export const sampleRecommendation: Recommendation = recommendFor(sampleWardrobe)

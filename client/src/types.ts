@@ -1,6 +1,10 @@
 // Mirrors the data model in project.md. Swap for shared/ zod types once they exist.
 export type Category = "top" | "bottom" | "shoes" | "layer"
 export type Fit = "slim" | "regular" | "relaxed" | "oversized"
+// One controlled list of occasions, used by tagging, manual editing, catalog items and outfit matching.
+export const OCCASIONS = ["casual", "work", "weekend", "formal", "date", "night"] as const
+export type Occasion = (typeof OCCASIONS)[number]
+
 export type Source = "catalog" | "sample" | "user"
 
 export interface Item {
@@ -11,7 +15,7 @@ export interface Item {
   colour: string
   fit: Fit
   formality: 1 | 2 | 3 | 4 | 5
-  occasions: string[]
+  occasions: Occasion[]
   image_url: string
 }
 
@@ -32,5 +36,7 @@ export interface Pick {
 }
 
 export interface Recommendation {
-  picks: Pick[] // top 3
+  picks: Pick[] // top 3 pieces to buy; never layers
+  /** Required categories the wardrobe lacks when there are too many gaps to count real outfits. Then picks is empty. */
+  missing?: Category[]
 }

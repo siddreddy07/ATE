@@ -4,13 +4,12 @@ import { ChipGroup } from "@/components/ChipGroup"
 import { ItemPhoto } from "@/components/ItemPhoto"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import type { Category, Fit, Item } from "@/types"
+import { OCCASIONS, type Category, type Fit, type Item } from "@/types"
 
 const CATEGORIES: readonly Category[] = ["top", "bottom", "shoes", "layer"]
 const COLOURS = ["black", "white", "grey", "navy", "beige", "cream", "brown", "olive", "denim blue", "red", "green"] as const
 const FITS: readonly Fit[] = ["slim", "regular", "relaxed", "oversized"]
 const FORMALITY = [1, 2, 3, 4, 5] as const
-const OCCASIONS = ["casual", "work", "weekend", "formal", "date"] as const
 
 interface Props {
   item: Item | null // null = closed

@@ -1,8 +1,8 @@
 // The pieces we can suggest buying. Later these live in the database (source = "catalog").
 import { placeholderImage } from "@/lib/placeholder"
-import type { Category, Fit, Item } from "@/types"
+import type { Category, Fit, Item, Occasion } from "@/types"
 
-function piece(id: string, name: string, category: Category, colour: string, fit: Fit, formality: Item["formality"], occasions: string[]): Item {
+function piece(id: string, name: string, category: Category, colour: string, fit: Fit, formality: Item["formality"], occasions: Occasion[]): Item {
   return { id, source: "catalog", name, category, colour, fit, formality, occasions, image_url: placeholderImage(category, colour) }
 }
 

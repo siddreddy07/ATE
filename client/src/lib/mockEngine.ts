@@ -5,14 +5,25 @@ import { catalog } from "@/data/catalog"
 import type { Category, Item, Outfit, Pick, Recommendation } from "@/types"
 
 const NEUTRALS = ["black", "white", "grey", "navy", "beige", "cream", "brown", "olive", "denim blue"]
+// Colours that count as one family, so two of them together are not "two loud colours". The engine owns this, never the AI.
+// A starting table to tune: keep it short and only group colours that really sit together.
+const COLOUR_FAMILIES: string[][] = [
+  ["red", "maroon", "burgundy", "rust"],
+  ["blue", "light blue", "teal"],
+  ["green", "forest", "mint"],
+  ["yellow", "mustard", "gold"],
+  ["pink", "coral", "salmon"],
+  ["purple", "lavender"],
+]
+const familyOf = (colour: string) => COLOUR_FAMILIES.find((f) => f.includes(colour))?.[0] ?? colour
 const FIT_ORDER = ["slim", "regular", "relaxed", "oversized"] // fit rules live here so they are easy to tune
 const REQUIRED: Category[] = ["top", "bottom", "shoes"]
 
 // Is this set of pieces a good outfit?
 function isGoodOutfit(pieces: Item[]): boolean {
-  // Colour: at most one loud (non-neutral) colour, unless two are the same colour.
+  // Colour: at most one loud (non-neutral) colour family.
   const loud = pieces.map((p) => p.colour).filter((c) => !NEUTRALS.includes(c))
-  if (new Set(loud).size > 1) return false
+  if (new Set(loud.map(familyOf)).size > 1) return false
 
   // Formality: highest minus lowest is 1 or less.
   const levels = pieces.map((p) => p.formality)
@@ -48,21 +59,23 @@ function allOutfits(items: Item[]): Outfit[] {
   return outfits
 }
 
+// Only complete top + bottom + shoes outfits are counted, and only from real pieces: nothing stands in for a missing category.
+// One missing category: recommend pieces for it (no shoes yet means shoes come first, since they complete the outfit).
+// Two or more missing: no counts are invented, the result just names what to add first.
 export function recommendFor(wardrobe: Item[]): Recommendation {
-  // Categories the user has nothing in. We suggest pieces for these, and fill the other gaps with catalog pieces.
   const gaps = REQUIRED.filter((c) => ofCategory(wardrobe, c).length === 0)
-  const suggestable = catalog.filter((c) => REQUIRED.includes(c.category)) // layers never add outfits
+  if (gaps.length > 1) return { picks: [], missing: gaps }
+
+  const suggestable = catalog.filter((c) => REQUIRED.includes(c.category)) // layers are never recommended here
 
   const picks: Pick[] = []
   for (const candidate of suggestable) {
     // Skip pieces the user effectively owns.
     if (wardrobe.some((w) => w.category === candidate.category && w.colour === candidate.colour && w.fit === candidate.fit)) continue
-    // With gaps, only suggest pieces for the gaps. A top-only wardrobe gets bottoms and shoes.
-    if (gaps.length > 0 && !gaps.includes(candidate.category)) continue
+    if (gaps.length === 1 && candidate.category !== gaps[0]) continue
 
-    // The pool: what the user owns, this piece, and catalog pieces standing in for any other gap.
-    const standIns = suggestable.filter((c) => gaps.includes(c.category) && c.category !== candidate.category)
-    const outfits = allOutfits([...wardrobe, candidate, ...standIns]).filter((o) => [o.top, o.bottom, o.shoes].some((p) => p.id === candidate.id))
+    // Distinct outfits (by item ids) that use this piece with the user's own clothes.
+    const outfits = allOutfits([...wardrobe, candidate]).filter((o) => [o.top, o.bottom, o.shoes].some((p) => p.id === candidate.id))
     if (outfits.length > 0) picks.push({ item: candidate, adds: outfits.length, outfits: outfits.slice(0, 3) })
   }
 
@@ -71,16 +84,10 @@ export function recommendFor(wardrobe: Item[]): Recommendation {
   const neutral = (p: Pick) => (NEUTRALS.includes(p.item.colour) ? 1 : 0)
   picks.sort((a, b) => b.adds - a.adds || occasionsOf(b) - occasionsOf(a) || neutral(b) - neutral(a))
 
-  // With several gaps, show the best piece for each gap first (say a bottom and shoes for a top-only wardrobe), then the next best.
-  const bestPerGap = gaps.map((g) => picks.find((p) => p.item.category === g)).filter((p): p is Pick => !!p)
-  const chosen = gaps.length > 1 ? [...bestPerGap, ...picks.filter((p) => !bestPerGap.includes(p))].slice(0, 3) : picks.slice(0, 3)
-
-  return { picks: chosen }
+  return { picks: picks.slice(0, 3) }
 }
 
-// Every outfit the user's pieces can make. If a category is missing, catalog pieces stand in for it so there is still something to see.
+// Every outfit the user's own pieces can make. No stand-ins: a wardrobe missing a category makes none.
 export function allOutfitsFor(wardrobe: Item[]): Outfit[] {
-  const gaps = REQUIRED.filter((c) => ofCategory(wardrobe, c).length === 0)
-  const standIns = catalog.filter((c) => gaps.includes(c.category))
-  return allOutfits([...wardrobe, ...standIns])
+  return allOutfits(wardrobe)
 }
