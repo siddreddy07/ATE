@@ -1,8 +1,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter-tight";
-@import "@fontsource-variable/geist-mono";
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Ethnocentric";
@@ -16,15 +46,15 @@
 
 /*
   ATE design system (editorial)
-  Flat charcoal page, light type, colour only in the cards. Inter Tight for statements, Geist Mono for the fine print,
+  Flat charcoal page, light type, colour only in the cards. Barlow Semi Condensed (road-sign, workwear feel) for everything except the wordmark and section titles, which are Ethnocentric,
   plain section labels. Colour comes from the clothes, so the interface stays quiet.
 */
 @theme inline {
-  --font-heading: "Inter Tight Variable", system-ui, sans-serif;
-  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
-  --font-brand: "Ethnocentric", "Inter Tight Variable", system-ui, sans-serif;
+  --font-heading: "Barlow Semi Condensed", system-ui, sans-serif;
+  --font-sans: "Barlow Semi Condensed", system-ui, sans-serif;
+  --font-brand: "Ethnocentric", "Barlow Semi Condensed", system-ui, sans-serif;
   --color-brand: var(--brand);
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-mono: "Barlow Semi Condensed", system-ui, sans-serif;
   --color-peach: var(--peach);
   --color-sand: var(--sand);
   --color-faint: var(--faint);
@@ -151,6 +181,14 @@
     drop-shadow(0.056em 0.056em 0 #4a120b) drop-shadow(0.07em 0.07em 0 #3a0e08) drop-shadow(0.09em 0.11em 0.06em rgba(0, 0, 0, 0.55));
 }
 
+/* Section titles: the brand red gradient and nothing else (no extrusion, no motion), so it stays readable at small sizes. */
+@utility text-brand-flat {
+  background-image: linear-gradient(180deg, #d4472f 0%, var(--brand) 50%, var(--brand-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Tagline fill: polished silver with the same gloss, shine and extruded depth as the wordmark, so the two read as a pair but not a copy. */
 @utility text-silver-gradient {
   background-image:
@@ -173,7 +211,7 @@
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.45;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
 }
 
 @keyframes marquee {
