@@ -9,7 +9,7 @@ import { useBump } from "@/lib/useBump"
 import type { Category } from "@/types"
 
 // The intro acts out what ATE does: three reels (top, bottom, shoes) spin through garments while the outfit counter races up,
-// then lock one by one onto a winning outfit. The tagline is stamped on, word by word, and the curtain closes to a slit.
+// then lock one by one onto a winning outfit. The curtain then closes to a slit.
 
 const OUTFITS = 48
 
@@ -49,7 +49,6 @@ export function Splash() {
       const count = q("[data-count]")[0]
       const reels = q("[data-reel]")
       const tiles = q("[data-tile]")
-      const words = q("[data-word]")
       const flash = q("[data-flash]")[0]
       const stage = q("[data-stage]")[0]
 
@@ -69,7 +68,6 @@ export function Splash() {
       }
 
       const counter = { n: 0 }
-      gsap.set(words, { opacity: 0 })
       gsap.set(flash, { opacity: 0 })
       gsap.set(tiles, { filter: "blur(0px)" })
 
@@ -87,15 +85,11 @@ export function Splash() {
         main.fromTo(tiles[i], { scale: 1 }, { scale: 1.07, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, at + dur - 0.05)
       })
 
-      // The stamp: every word slams in big and settles, with a red flash and a small shake of the stage each time.
-      const stampAt = 0.4 + 2 * 0.3 + 1.0 + 0.6 + 0.25
-      words.forEach((w, i) => {
-        const t = stampAt + i * 0.22
-        main
-          .fromTo(w, { opacity: 0, scale: 2.4, rotation: i % 2 ? 4 : -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "expo.out" }, t)
-          .fromTo(flash, { opacity: 0.28 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, t)
-          .fromTo(stage, { x: i % 2 ? -7 : 7, y: 3 }, { x: 0, y: 0, duration: 0.3, ease: "elastic.out(1.2, 0.3)" }, t)
-      })
+      // Once the last reel has locked: one red flash and a small shake, a short hold, then the curtain.
+      const lockedAt = 0.4 + 2 * 0.3 + 1.0 + 0.6 + 0.25
+      main
+        .fromTo(flash, { opacity: 0.28 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, lockedAt)
+        .fromTo(stage, { x: 7, y: 3 }, { x: 0, y: 0, duration: 0.3, ease: "elastic.out(1.2, 0.3)" }, lockedAt)
 
       const skip = () => {
         main.kill()
@@ -117,7 +111,7 @@ export function Splash() {
     <div
       ref={root}
       role="status"
-      aria-label={`Loading ${BRAND.name}. ${BRAND.tagline}`}
+      aria-label={`Loading ${BRAND.name}`}
       className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-background will-change-[clip-path]"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
@@ -153,16 +147,6 @@ export function Splash() {
           outfits and counting
         </p>
 
-        <p className="mt-[clamp(18px,3.4vw,40px)] flex flex-wrap justify-center gap-x-[0.3em] text-[clamp(30px,min(10.5vw,9vh),96px)] leading-[1.02] font-extrabold tracking-[-0.04em] uppercase">
-          {BRAND.tagline.split(" ").map((w, i) => (
-            <span key={i} className="contents">
-              <span data-word style={{ animationDelay: `${0.4 + i * 0.25}s` }} className="text-silver-gradient inline-block">
-                {w}
-              </span>
-              {i === 1 && <span aria-hidden className="h-0 basis-full" />}
-            </span>
-          ))}
-        </p>
       </div>
     </div>
   )
