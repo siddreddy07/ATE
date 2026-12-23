@@ -19,7 +19,7 @@ function Pieces({ items, on, onPick }: { items: Item[]; on: number; onPick: (i: 
     <ul className="flex flex-wrap justify-center gap-2">
       {items.map((item, i) => (
         <li key={item._id}>
-          <button type="button" aria-label={item.name} aria-pressed={i === on} onClick={() => onPick(i)} className={`block size-16 p-1 transition-[transform,opacity] duration-200 sm:size-20 ${i === on ? "scale-115 -rotate-6" : "opacity-45 hover:opacity-100"}`}>
+          <button type="button" aria-label={item.name} aria-pressed={i === on} onClick={() => onPick(i)} className={`block size-12 p-1 transition-[transform,opacity] duration-200 sm:size-20 ${i === on ? "scale-115 -rotate-6" : "opacity-45 hover:opacity-100"}`}>
             <Garment src={item.image_url} />
           </button>
         </li>
@@ -35,8 +35,8 @@ export function SnapToy({ wardrobe, say }: { wardrobe: Item[]; say: Say }) {
   const item = wardrobe[on] ?? wardrobe[0]
   const tags = [item.category, item.colour, `${item.fit} fit`, `formality ${item.formality}/5`, item.occasions.join(" + ")]
   return (
-    <div className="space-y-6">
-      <div className="relative mx-auto h-[clamp(16rem,40vh,26rem)] max-w-md">
+    <div className="space-y-2 lg:space-y-6">
+      <div className="relative mx-auto h-[clamp(11rem,calc(100svh-30rem),20rem)] lg:h-[clamp(16rem,40vh,26rem)] max-w-md">
         <div key={item._id} className="absolute inset-x-[18%] inset-y-[6%] animate-pop">
           <Garment src={item.image_url} alt={item.name} />
         </div>
