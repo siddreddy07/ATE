@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
 
-import { BottomBar } from "@/components/layout/BottomBar"
+import { DressMe } from "@/components/DressMe"
 import { Container } from "@/components/layout/Container"
 import { PickResult } from "@/components/PickResult"
 import { SectionLabel } from "@/components/SectionLabel"
 import { EmptyState } from "@/components/states/EmptyState"
 import { ErrorState } from "@/components/states/ErrorState"
 import { LoadingState } from "@/components/states/LoadingState"
-import { WardrobeGallery } from "@/components/WardrobeGallery"
+import { ItemTile } from "@/components/ItemTile"
 import { ResultHeadline } from "@/components/ResultHeadline"
+import { ResultNotes } from "@/components/ResultNotes"
 import { Button } from "@/components/ui/button"
 import { recommend } from "@/lib/api"
 import { useWardrobe } from "@/store/useWardrobe"
@@ -44,20 +45,12 @@ export default function ResultPage() {
     setAttempt((n) => n + 1)
   }
 
-  const back = (
-    <BottomBar>
-      <Button size="lg" variant="outline" className="w-full" onClick={() => setAddOpen(true)}>
-        Add or edit clothes
-      </Button>
-    </BottomBar>
-  )
-
   if (items.length === 0) {
     return (
       <Container className="py-10">
         <EmptyState
           action={
-            <Button size="lg" onClick={() => setAddOpen(true)}>
+            <Button size="lg" variant="brand" onClick={() => setAddOpen(true)}>
               Add clothes
             </Button>
           }
@@ -69,7 +62,6 @@ export default function ResultPage() {
     return (
       <Container>
         <ErrorState message="We couldn't find your missing piece." onRetry={retry} />
-        {back}
       </Container>
     )
   }
@@ -81,12 +73,16 @@ export default function ResultPage() {
     )
   }
 
+  // Too few pieces to count outfits: dress them for an occasion instead.
   if (result.missing?.length) {
-    const names = result.missing.map((c) => (c === "bottom" ? "bottoms" : c === "top" ? "tops" : c)).join(" and ")
     return (
-      <Container className="py-10">
-        <EmptyState message={`Add ${names} to start. A top and a bottom is enough.`} />
-        {back}
+      <Container className="max-w-xl space-y-6 py-6 text-center">
+        <h1 className="display text-[clamp(44px,12vw,72px)]">Where are you going?</h1>
+        <p className="text-muted-foreground">Pick one and get a full look around what you own. Add a top and a bottom to see how many outfits each new piece unlocks.</p>
+        <DressMe />
+        <Button variant="outline" size="lg" onClick={() => setAddOpen(true)}>
+          Add or edit clothes
+        </Button>
       </Container>
     )
   }
@@ -95,36 +91,34 @@ export default function ResultPage() {
   const best = picks[selected] ?? picks[0]
 
   return (
-    <>
+    <Container className="space-y-16 pt-1 pb-16 lg:space-y-28 lg:pt-6 lg:pb-28">
       {best ? (
-        <ResultHeadline key={best.item.id} pick={best} onEdit={() => setAddOpen(true)} />
-      ) : null}
-      <Container className="space-y-12 pb-16 lg:space-y-16 lg:pb-24">
-        {best ? (
-          <section className="space-y-5">
-            <SectionLabel>Your top 3 picks</SectionLabel>
-            <PickResult picks={picks} selected={selected} onSelect={setSelected} />
-          </section>
-        ) : (
-          <EmptyState message="None of the pieces we picked adds an outfit with your clothes yet. Try adding another item." />
-        )}
+        <section aria-label="Your top 3 picks" className="space-y-3">
+          <SectionLabel>Your top 3 picks</SectionLabel>
+          <PickResult picks={picks} selected={selected} onSelect={setSelected} headline={<ResultHeadline key={best.item.id} pick={best} />} notes={<ResultNotes pick={best} onEdit={() => setAddOpen(true)} />} />
+        </section>
+      ) : (
+        <EmptyState message="None of the pieces we picked adds an outfit with your clothes yet. Try adding another item." />
+      )}
 
         <section className="space-y-6">
           <SectionLabel note={`${items.length} of 8 pieces`}>Your wardrobe</SectionLabel>
-          <div className="relative h-[380px] overflow-hidden rounded-[32px] bg-panel lg:h-[520px]">
-            <WardrobeGallery items={items} />
-          </div>
-          <div className="hidden gap-3 lg:flex">
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {items.map((item) => (
+              <li key={item.id} className="min-w-0">
+                <ItemTile item={item} />
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-3">
             <Button variant="outline" size="lg" onClick={() => setAddOpen(true)}>
               Add or edit clothes
             </Button>
-            <Button variant="outline" size="lg" render={<Link to="/staples" />}>
+            <Button variant="outline" size="lg" nativeButton={false} render={<Link to="/staples" />}>
               All staples
             </Button>
           </div>
         </section>
-      </Container>
-      {back}
-    </>
+    </Container>
   )
 }

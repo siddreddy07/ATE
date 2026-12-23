@@ -1,4 +1,5 @@
-import { ItemPhoto } from "@/components/ItemPhoto"
+import { Garment } from "@/components/Garment"
+import { newOutfits } from "@/lib/words"
 import type { Pick } from "@/types"
 
 interface Props {
@@ -7,29 +8,27 @@ interface Props {
   onSelect: (index: number) => void
 }
 
-// The picks as image-only tabs: just the garments. The chosen one is ringed, the others dimmed.
-// Names and counts live in the accessible label, not on screen.
+const TILT = ["-rotate-6", "rotate-3", "-rotate-3"]
+
+// The picks, ranked. The chosen piece steps forward and its number turns red.
 export function PickTabs({ picks, selected, onSelect }: Props) {
   return (
-    <ul className="flex gap-3 lg:gap-4">
-      {picks.map((p, i) => (
-        <li key={p.item.id}>
-          <button
-            type="button"
-            aria-pressed={i === selected}
-            aria-label={`${p.item.name}, ${p.adds} outfits`}
-            onClick={() => onSelect(i)}
-            className={`block rounded-[22px] outline-offset-4 transition-opacity duration-300 ${i === selected ? "opacity-100" : "opacity-45 hover:opacity-100"}`}
-          >
-            <ItemPhoto
-              src={p.item.image_url}
-              alt=""
-              colour={p.item.colour}
-              className={`size-24 transition-shadow duration-300 sm:size-28 lg:size-36 ${i === selected ? "ring-2 ring-ink ring-offset-4 ring-offset-background" : ""}`}
-            />
-          </button>
-        </li>
-      ))}
+    <ul className="grid grid-cols-3 gap-2 lg:gap-10">
+      {picks.map((p, i) => {
+        const on = i === selected
+        return (
+          <li key={p.item.id}>
+            <button type="button" aria-pressed={on} onClick={() => onSelect(i)} className="group flex h-full w-full flex-col items-center text-center">
+              <span className={`block h-20 w-full transition-[transform,opacity] duration-200 ease-out sm:h-32 ${on ? "scale-105" : `scale-90 opacity-45 group-hover:opacity-100 ${TILT[i]}`}`}>
+                <Garment src={p.item.image_url} />
+              </span>
+              <span className={`display mt-1 text-[34px] tabular-nums sm:text-[56px] ${on ? "text-brand" : ""}`}>+{p.adds}</span>
+              <span className="text-[12px] leading-none font-semibold text-muted-foreground">{newOutfits(p.adds)}</span>
+              <span className="mt-1 text-[13px] leading-tight font-bold sm:text-[16px]">{p.item.name}</span>
+            </button>
+          </li>
+        )
+      })}
     </ul>
   )
 }
