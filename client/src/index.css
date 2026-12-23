@@ -54,6 +54,7 @@
   --font-sans: "Barlow Semi Condensed", system-ui, sans-serif;
   --font-brand: "Ethnocentric", "Barlow Semi Condensed", system-ui, sans-serif;
   --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
   --font-mono: "Barlow Semi Condensed", system-ui, sans-serif;
   --color-photo: var(--photo);
 
@@ -207,14 +208,6 @@
   --animate-swing: swing 0.9s ease-out;
   --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 
-  --animate-marquee: marquee 28s linear infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   @keyframes swing {
     20% {
       transform: rotate(11deg);
@@ -241,7 +234,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-swing,
   .animate-pop,
-  .animate-marquee,
   [class*="animate-swing"] {
     animation: none !important;
   }

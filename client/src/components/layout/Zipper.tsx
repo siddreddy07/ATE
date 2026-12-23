@@ -12,8 +12,8 @@ export function Zipper() {
   const sides = [1, -1] as const
 
   return (
-    <div className="relative h-[clamp(170px,40vw,500px)] select-none">
-      <p aria-hidden className="absolute inset-0 grid place-content-center pr-[6%] text-[22vw] leading-none uppercase min-[1600px]:text-[350px]">
+    <div className="relative h-[clamp(120px,24vw,210px)] lg:h-[clamp(170px,40vw,500px)] select-none">
+      <p aria-hidden className="absolute inset-0 grid place-content-center pr-[6%] text-[15vw] leading-none lg:text-[22vw] uppercase min-[1600px]:text-[350px]">
         <BrandLetters text={BRAND.name} className="inline-block font-brand" />
       </p>
       <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-hidden">
@@ -41,7 +41,7 @@ export function Zipper() {
       />
       {/* The slider and its pull, drawn where the hidden range input's thumb is. */}
       <span aria-hidden style={{ left: `clamp(1.75rem, ${at}%, 100% - 1.75rem)` }} className="pointer-events-none absolute top-1/2 h-0 w-0 peer-focus-visible:[&>svg]:drop-shadow-[0_0_6px_white]">
-        <svg viewBox="0 0 56 120" className="absolute -top-5 -left-7 w-14 overflow-visible drop-shadow-[0_8px_10px_rgb(0_0_0/0.6)]">
+        <svg viewBox="0 0 56 120" className="absolute -top-3.5 -left-5 w-10 overflow-visible lg:-top-5 lg:-left-7 lg:w-14 drop-shadow-[0_8px_10px_rgb(0_0_0/0.6)]">
           <defs>
             <linearGradient id="zip-metal" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#fff" />
