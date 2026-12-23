@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero"
 import { HowItWorks } from "@/components/HowItWorks"
 import { Container } from "@/components/layout/Container"
 import { PickResult } from "@/components/PickResult"
+import { Reveal } from "@/components/Reveal"
 import { SectionLabel } from "@/components/SectionLabel"
 import { sampleRecommendation, sampleWardrobe } from "@/data/fixtures"
 import { pingServer } from "@/lib/api"
@@ -27,18 +28,26 @@ export default function HomePage() {
       {top && <Hero pick={top} wardrobe={sampleWardrobe} onAdd={() => setAddOpen(true)} />}
 
       <Container className="space-y-16 py-16 lg:space-y-28 lg:py-28">
-        <section className="space-y-6">
-          <SectionLabel note={`${sampleWardrobe.length} pieces`}>The sample wardrobe</SectionLabel>
-          <ClosetRail items={sampleWardrobe} />
-        </section>
+        <Reveal>
+          <section className="space-y-6">
+            <SectionLabel note={`${sampleWardrobe.length} pieces`}>The sample wardrobe</SectionLabel>
+            <ClosetRail items={sampleWardrobe} />
+          </section>
+        </Reveal>
 
-        <section className="space-y-6">
-          <SectionLabel note="From the sample wardrobe">Your top 3 picks</SectionLabel>
-          <PickResult picks={picks} selected={selected} onSelect={setSelected} />
-        </section>
+        <Reveal>
+          <section className="space-y-6">
+            <SectionLabel note="From the sample wardrobe">Your top 3 picks</SectionLabel>
+            <PickResult picks={picks} selected={selected} onSelect={setSelected} />
+          </section>
+        </Reveal>
 
-        <CrewStrip />
-        <HowItWorks />
+        <Reveal>
+          <CrewStrip />
+        </Reveal>
+        <Reveal>
+          <HowItWorks />
+        </Reveal>
       </Container>
     </>
   )

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Container } from "@/components/layout/Container"
 import { PageTitle } from "@/components/layout/PageTitle"
 import { Look } from "@/components/Look"
+import { Reveal } from "@/components/Reveal"
 import { OutfitDialog } from "@/components/OutfitDialog"
 import { EmptyState } from "@/components/states/EmptyState"
 import { ErrorState } from "@/components/states/ErrorState"
@@ -89,7 +90,14 @@ export default function AllStaplesPage() {
   if (days.every((d) => d.slots.length === 0)) {
     return (
       <Container className="py-10">
-        <EmptyState message="These pieces don't make an outfit yet. Try adding more clothes." />
+        <EmptyState
+          message="No full outfit yet. Add a top, bottom and shoes that go together."
+          action={
+            <Button size="lg" variant="brand" onClick={() => setAddOpen(true)}>
+              Add clothes
+            </Button>
+          }
+        />
       </Container>
     )
   }
@@ -98,6 +106,7 @@ export default function AllStaplesPage() {
     <>
       <Container className="pb-24">
         <PageTitle title="All staples">A week of outfits from the clothes you already own.</PageTitle>
+        <Reveal delay={0.1}>
         <Tabs value={String(dayIndex)} onValueChange={(v) => setDayIndex(Number(v))}>
           <TabsList variant="line" className="w-full justify-between gap-0 border-b p-0 group-data-horizontal/tabs:h-auto">
             {days.map((d, i) => (
@@ -135,6 +144,7 @@ export default function AllStaplesPage() {
             ))}
           </div>
         </Tabs>
+        </Reveal>
 
         <OutfitDialog outfits={open ? day.slots[open.slot].outfits : []} newItemId="" index={open?.outfit ?? null} onClose={() => setOpen(null)} fallbackWhy={whyTemplate} />
       </Container>

@@ -4,6 +4,7 @@ import { Link } from "react-router"
 import { DressMe } from "@/components/DressMe"
 import { Container } from "@/components/layout/Container"
 import { PickResult } from "@/components/PickResult"
+import { Reveal } from "@/components/Reveal"
 import { SectionLabel } from "@/components/SectionLabel"
 import { EmptyState } from "@/components/states/EmptyState"
 import { ErrorState } from "@/components/states/ErrorState"
@@ -93,14 +94,17 @@ export default function ResultPage() {
   return (
     <Container className="space-y-16 pt-1 pb-16 lg:space-y-28 lg:pt-6 lg:pb-28">
       {best ? (
+        <Reveal>
         <section aria-label="Your top 3 picks" className="space-y-3">
           <SectionLabel>Your top 3 picks</SectionLabel>
           <PickResult picks={picks} selected={selected} onSelect={setSelected} headline={<ResultHeadline key={best.item.id} pick={best} />} notes={<ResultNotes pick={best} onEdit={() => setAddOpen(true)} />} />
         </section>
+        </Reveal>
       ) : (
         <EmptyState message="None of the pieces we picked adds an outfit with your clothes yet. Try adding another item." />
       )}
 
+        <Reveal>
         <section className="space-y-6">
           <SectionLabel note={`${items.length} of 8 pieces`}>Your wardrobe</SectionLabel>
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -119,6 +123,7 @@ export default function ResultPage() {
             </Button>
           </div>
         </section>
+        </Reveal>
     </Container>
   )
 }

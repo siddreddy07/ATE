@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container"
 import { PageTitle } from "@/components/layout/PageTitle"
+import { Reveal } from "@/components/Reveal"
 import { credits } from "@/data/credits"
 import { photo } from "@/lib/photo"
 
@@ -13,6 +14,7 @@ export default function CreditsPage() {
         </a>
         , and some are recoloured.
       </PageTitle>
+      <Reveal delay={0.1}>
       <ul className="grid border-t sm:grid-cols-2 sm:gap-x-8">
         {credits.map((c) => (
           <li key={c.id} className="border-b">
@@ -24,6 +26,7 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </Container>
   )
 }

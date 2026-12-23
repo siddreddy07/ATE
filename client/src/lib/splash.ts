@@ -25,3 +25,6 @@ export function stampSplash() {
     /* storage unavailable: nothing to remember */
   }
 }
+
+// Seconds left until the curtain is halfway off; 0 once it has gone. For things that should enter as it lifts.
+export const curtainDelay = () => (SPLASH_ON ? Math.max(0, SPLASH_HOLD + SPLASH_EXIT * 0.5 - performance.now() / 1000) : 0)

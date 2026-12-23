@@ -2,6 +2,7 @@ import { StampsAvatar } from "@winkfold/avatars/stamps"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
 
+import { Reveal } from "@/components/Reveal"
 import { Zipper } from "@/components/layout/Zipper"
 import { prefersReducedMotion } from "@/lib/motion"
 import { photo } from "@/lib/photo"
@@ -23,6 +24,7 @@ export function Footer() {
     <footer className="mt-auto overflow-x-clip pt-14 pb-24 lg:pt-28 lg:pb-10">
       <Zipper />
 
+      <Reveal>
       <nav aria-label="Footer" className="mx-auto mt-10 max-w-6xl px-4 lg:mt-20">
         <ul className="grid gap-y-3 md:grid-cols-2 md:gap-x-16 md:gap-y-14">
           {LINKS.map((l, i) => (
@@ -47,6 +49,7 @@ export function Footer() {
           ))}
         </ul>
       </nav>
+      </Reveal>
 
       {/* The tagline runs past as one long outlined line. It is read once by screen readers. */}
       <p className="sr-only">{TAGLINE}</p>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 
 import { MatchToy, MuseToy, PlanToy, SnapToy } from "@/components/CrewToys"
+import { Reveal } from "@/components/Reveal"
 import { Button } from "@/components/ui/button"
 import { UserAvatar } from "@/components/UserAvatar"
 import { assistants } from "@/data/assistants"
@@ -30,12 +31,14 @@ export default function AssistantsPage() {
 
   return (
     <div className="overflow-x-clip pb-28 lg:pb-12">
+      <Reveal>
       <h1 className="display flex flex-wrap items-center justify-center gap-x-4 px-4 pt-1 text-center text-[clamp(36px,9vw,64px)]">
         Hey <UserAvatar size={64} className="size-11 -rotate-6 lg:size-14" /> {currentUser.name}.
       </h1>
       <p className="mt-1 px-4 text-center text-[15px] text-muted-foreground">
         Pick someone from your crew. They&rsquo;re playing with {mine ? "your clothes" : "the sample wardrobe"}.
       </p>
+      </Reveal>
 
       <ul aria-label="Your crew" className="fixed inset-x-3 bottom-3 z-20 flex justify-between rounded-full border border-white/15 bg-neutral-900/90 px-3 py-2 backdrop-blur lg:static lg:mt-3 lg:justify-center lg:gap-12 lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
         {assistants.map((x, i) => (
@@ -57,6 +60,7 @@ export default function AssistantsPage() {
       </ul>
 
       {/* What the helper made from your clothes comes first and gets the room; the helper itself stays small beside it. */}
+      <Reveal delay={0.1}>
       <section aria-label={a.name} className="mx-auto mt-4 flex max-w-6xl flex-col gap-5 px-4 lg:mt-6 lg:grid lg:grid-cols-[19rem_1fr] lg:items-start lg:gap-12">
         <div className="contents lg:flex lg:flex-col lg:gap-4">
           <div className="order-1 flex items-center gap-3 lg:flex-col lg:items-start">
@@ -92,6 +96,7 @@ export default function AssistantsPage() {
           )}
         </div>
       </section>
+      </Reveal>
     </div>
   )
 }
