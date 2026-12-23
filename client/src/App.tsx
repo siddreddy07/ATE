@@ -1,11 +1,15 @@
-import { BrowserRouter, Route, Routes } from "react-router"
+import { lazy, Suspense } from "react"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 
 import { AppShell } from "@/components/layout/AppShell"
 import AllStaplesPage from "@/pages/AllStaplesPage"
+import { LoadingState } from "@/components/states/LoadingState"
 import CreditsPage from "@/pages/CreditsPage"
 import HomePage from "@/pages/HomePage"
 import ResultPage from "@/pages/ResultPage"
-import StylistPage from "@/pages/StylistPage"
+
+// Loaded on demand: it is the one page with all the toys.
+const AssistantsPage = lazy(() => import("@/pages/AssistantsPage"))
 
 export default function App() {
   return (
@@ -15,7 +19,15 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="result" element={<ResultPage />} />
           <Route path="staples" element={<AllStaplesPage />} />
-          <Route path="stylist" element={<StylistPage />} />
+          <Route
+            path="assistants"
+            element={
+              <Suspense fallback={<LoadingState />}>
+                <AssistantsPage />
+              </Suspense>
+            }
+          />
+          <Route path="stylist" element={<Navigate to="/assistants" replace />} />
           <Route path="credits" element={<CreditsPage />} />
         </Route>
       </Routes>
