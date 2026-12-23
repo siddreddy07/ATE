@@ -36,7 +36,7 @@ export default function HomePage() {
         </Reveal>
 
         <Reveal>
-          <section className="space-y-6">
+          <section className="mx-auto max-w-3xl space-y-6">
             <SectionLabel note="From the sample wardrobe">Your top 3 picks</SectionLabel>
             <PickResult picks={picks} selected={selected} onSelect={setSelected} />
           </section>

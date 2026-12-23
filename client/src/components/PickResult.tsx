@@ -20,14 +20,15 @@ export function PickResult({ picks, selected, onSelect, headline, notes }: Props
   const [openOutfit, setOpenOutfit] = useState<number | null>(null)
   const best = picks[selected]
 
+  // With a headline (Result) wide screens use two columns; without one (Home) everything sits in one centred column.
   return (
-    <div className="grid grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-[5fr_7fr] lg:content-start lg:gap-y-8">
+    <div className={headline ? "grid grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-[5fr_7fr] lg:content-start lg:gap-y-8" : "mx-auto flex max-w-3xl flex-col gap-6"}>
       <div className="min-w-0 space-y-4 lg:col-start-1 lg:space-y-8">
         <PickTabs picks={picks} selected={selected} onSelect={onSelect} />
         {headline}
       </div>
-      <div className="min-w-0 self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        {!headline && <h3 className="display mb-4 text-[24px] lg:text-[32px]">With the {best.item.name.toLowerCase()}</h3>}
+      <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {!headline && <h3 className="display mb-4 text-center text-[22px] lg:text-[28px]">With the {best.item.name.toLowerCase()}</h3>}
         <OutfitTags key={best.item._id} outfits={best.outfits} newItemId={best.item._id} fallbackWhy={whyTemplate} onOpen={setOpenOutfit} />
       </div>
       {notes && <div className="lg:col-start-1">{notes}</div>}
