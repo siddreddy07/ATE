@@ -2,7 +2,7 @@
 // It is only used while there is no backend. Once the server exists, /api/recommend does this job
 // and this file is deleted. The counts it returns are real counts of the clothes you gave it.
 import { catalog } from "@/data/catalog"
-import type { Category, Item, Outfit, Pick, Recommendation } from "@/types"
+import type { Category, Item, Occasion, Outfit, Pick, Recommendation } from "@/types"
 
 const NEUTRALS = ["black", "white", "grey", "navy", "beige", "cream", "brown", "olive", "denim blue"]
 // Colours that count as one family, so two of them together are not "two loud colours". The engine owns this, never the AI.
@@ -90,4 +90,26 @@ export function recommendFor(wardrobe: Item[]): Recommendation {
 // Every outfit the user's own pieces can make. No stand-ins: a wardrobe missing a category makes none.
 export function allOutfitsFor(wardrobe: Item[]): Outfit[] {
   return allOutfits(wardrobe)
+}
+
+// One complete look for an occasion, for a wardrobe too thin to count outfits (project.md, "Missing categories").
+// It keeps one owned piece per category the user has and fills the rest from the catalog, which the screen marks as "to buy".
+// `untagged` lists owned pieces that would be used if the user says they suit the occasion.
+export function dressFor(wardrobe: Item[], occasion: Occasion): { look: { outfit: Outfit; buy: Item[] } | null; untagged: Item[] } {
+  const combos = (pool: (c: Category) => Item[]) => REQUIRED.reduce<Item[][]>((sets, c) => sets.flatMap((set) => pool(c).map((i) => [...set, i])), [[]])
+  const has = (c: Category) => ofCategory(wardrobe, c).length > 0
+  const suits = (i: Item) => i.occasions.includes(occasion)
+  const find = (ownSuits: (i: Item) => boolean) =>
+    combos((c) => (has(c) ? ofCategory(wardrobe, c).filter(ownSuits) : ofCategory(catalog, c).filter(suits))).find((set) =>
+      isGoodOutfit(set.map((i) => (i.source === "catalog" ? i : { ...i, occasions: [occasion] })))
+    )
+
+  const set = find(suits)
+  if (set) {
+    const [top, bottom, shoes] = set
+    const combo_key = set.map((i) => i.id).sort().join("|")
+    return { look: { outfit: { combo_key, top, bottom, shoes, occasions: [occasion] }, buy: set.filter((i) => i.source === "catalog") }, untagged: [] }
+  }
+  const possible = find(() => true)
+  return { look: null, untagged: possible?.filter((i) => i.source !== "catalog" && !suits(i)) ?? [] }
 }
