@@ -19,7 +19,7 @@ export function AppShell() {
     <div className="flex min-h-svh flex-col">
       <Splash />
       <SiteHeader />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <Outlet />
       </main>
       <Footer />

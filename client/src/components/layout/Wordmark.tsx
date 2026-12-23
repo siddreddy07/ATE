@@ -13,7 +13,7 @@ export function Wordmark() {
   useBump(mark, { delay: SPLASH_ON ? SPLASH_HOLD + SPLASH_EXIT * 0.5 : 0.15, stagger: 0.12 })
   return (
     <Link to="/" className="flex min-h-11 items-center gap-2" aria-label={`${BRAND.name}, home`}>
-      <BrandLetters ref={mark} text={BRAND.name} className="inline-block font-brand text-[26px] leading-none tracking-[0.04em] uppercase lg:text-[32px]" />
+      <BrandLetters ref={mark} text={BRAND.name} className="inline-block font-brand text-[34px] leading-none tracking-[0.04em] uppercase lg:text-[48px]" />
     </Link>
   )
 }
