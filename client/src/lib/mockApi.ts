@@ -8,7 +8,7 @@ const wait = (ms = 400) => new Promise((r) => setTimeout(r, ms))
 export async function mockUpload(file: File): Promise<Item> {
   await wait()
   return {
-    _id: crypto.randomUUID(),
+    _id: String(Math.random()).slice(2),
     source: "user",
     name: nameFromTags({ colour: "black", category: "top" }),
     category: "top",

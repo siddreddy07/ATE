@@ -24,7 +24,7 @@ try {
 }
 
 export const useWardrobe = create<WardrobeState>()((set) => ({
-  sessionId: crypto.randomUUID(),
+  sessionId: String(Math.random()).slice(2),
   items: [],
   result: null,
   addOpen: false,
