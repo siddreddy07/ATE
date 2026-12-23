@@ -4,31 +4,28 @@ import type { Item } from "@/types"
 interface Props {
   item: Item
   onClick?: () => void
-  captions?: boolean
 }
 
-// Product-card style: photo, then two lines of mono caption.
-export function ItemTile({ item, onClick, captions = true }: Props) {
+// The piece, then its name and two main tags.
+export function ItemTile({ item, onClick }: Props) {
   const body = (
     <>
-      <ItemPhoto src={item.image_url} alt={item.name} colour={item.colour} />
-      {captions && (
-        <p className="mono mt-1.5 min-w-0 text-ink">
-          <span className="block truncate" title={item.name}>
-            {item.name}
-          </span>
-          <span className="block truncate text-muted-foreground">
-            {item.colour}, {item.fit}
-          </span>
-        </p>
-      )}
+      <ItemPhoto src={item.image_url} alt={item.name} ratio="portrait" className="transition-transform duration-200 ease-out group-hover:-rotate-3" />
+      <p className="mt-2 min-w-0 text-center text-[14px] leading-snug">
+        <span className="block truncate font-bold" title={item.name}>
+          {item.name}
+        </span>
+        <span className="block truncate text-muted-foreground">
+          {item.colour}, {item.fit}
+        </span>
+      </p>
     </>
   )
   return onClick ? (
-    <button type="button" onClick={onClick} className="block min-h-11 w-full text-left" aria-label={`Edit ${item.name}`}>
+    <button type="button" onClick={onClick} className="group block w-full" aria-label={`Edit ${item.name}`}>
       {body}
     </button>
   ) : (
-    <div>{body}</div>
+    <div className="group">{body}</div>
   )
 }

@@ -3,25 +3,24 @@ import { useEffect, useRef, useState } from "react"
 
 import { BRAND } from "@/brand"
 import { BrandLetters } from "@/components/layout/BrandLetters"
-import { cardBg, placeholderImage } from "@/lib/placeholder"
+import { photo } from "@/lib/photo"
 import { SPLASH_EXIT, SPLASH_ON, stampSplash } from "@/lib/splash"
 import { useBump } from "@/lib/useBump"
-import type { Category } from "@/types"
 
 // The intro acts out what ATE does: three reels (top, bottom, shoes) spin through garments while the outfit counter races up,
 // then lock one by one onto a winning outfit. The curtain then closes to a slit.
 
 const OUTFITS = 48
 
-type Reel = { category: Category; colours: string[]; win: string }
+type Reel = { ids: string[]; win: string }
 const REELS: Reel[] = [
-  { category: "top", colours: ["navy", "black", "beige", "grey", "olive", "cream", "denim blue"], win: "white" },
-  { category: "bottom", colours: ["denim blue", "grey", "black", "navy", "olive", "white", "brown"], win: "beige" },
-  { category: "shoes", colours: ["white", "black", "grey", "navy", "olive", "beige", "cream"], win: "brown" },
+  { ids: ["s2", "c8", "c7", "c9", "c8", "s2", "c7"], win: "s1" },
+  { ids: ["s3", "c5", "s4", "c6", "s3", "c5", "s4"], win: "c4" },
+  { ids: ["s5", "c2", "c3", "s5", "c2", "c3", "s5"], win: "c1" },
 ]
 
 // Every reel is: the spinning garments, the winner, then the winner again so a springy stop can overshoot onto the same tile.
-const strip = (r: Reel) => [...r.colours, r.win, r.win]
+const strip = (r: Reel) => [...r.ids, r.win, r.win]
 
 export function Splash() {
   const [open, setOpen] = useState(SPLASH_ON)
@@ -115,10 +114,6 @@ export function Splash() {
       className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-background will-change-[clip-path]"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 size-[130vmax] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(192,57,43,0.2),rgba(143,36,24,0.07)_45%,transparent_70%)]"
-      />
       <div data-flash aria-hidden className="pointer-events-none absolute inset-0 bg-brand opacity-0 mix-blend-screen" />
 
       <div data-stage className="relative flex w-full flex-col items-center px-5 text-center">
@@ -128,11 +123,11 @@ export function Splash() {
 
         <div aria-hidden className="mt-[clamp(18px,4vw,44px)] flex gap-[clamp(8px,2vw,22px)]">
           {REELS.map((r, i) => (
-            <div key={r.category} data-tile className="size-[clamp(78px,22vw,200px)] overflow-hidden rounded-[clamp(18px,4.5vw,36px)] bg-surface [transform:translateZ(0)]">
+            <div key={r.win} data-tile className="aspect-[4/5] w-[clamp(92px,27vw,220px)] overflow-hidden [transform:translateZ(0)]">
               <div data-reel className="flex w-full flex-col will-change-transform" style={{ height: `${strip(r).length * 100}%` }}>
-                {strip(r).map((c, k) => (
-                  <div key={`${i}-${k}`} className="grid min-h-0 flex-1 place-items-center" style={{ backgroundColor: cardBg(c) }}>
-                    <img src={placeholderImage(r.category, c)} alt="" draggable={false} className="size-[74%] object-contain" />
+                {strip(r).map((id, k) => (
+                  <div key={`${i}-${k}`} className="relative min-h-0 flex-1">
+                    <img src={photo(id)} alt="" draggable={false} className="absolute inset-0 size-full object-contain p-1" />
                   </div>
                 ))}
               </div>

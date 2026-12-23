@@ -1,6 +1,6 @@
-// Hand-written stand-in for the engine-generated sample result. Same shape as types.ts.
+// The sample wardrobe, and its result worked out by the engine. Same shape as types.ts.
 import { recommendFor } from "@/lib/mockEngine"
-import { placeholderImage } from "@/lib/placeholder"
+import { photo } from "@/lib/photo"
 import type { Category, Fit, Item, Occasion, Recommendation } from "@/types"
 
 const mk = (
@@ -21,12 +21,12 @@ const mk = (
   fit,
   formality,
   occasions,
-  image_url: placeholderImage(category, colour),
+  image_url: photo(id),
 })
 
 export const sampleWardrobe: Item[] = [
   mk("s1", "sample", "White tee", "top", "white", "regular", 2, ["casual", "weekend"]),
-  mk("s2", "sample", "Navy polo", "top", "navy", "slim", 3, ["casual", "work"]),
+  mk("s2", "sample", "Navy tee", "top", "navy", "slim", 3, ["casual", "work"]),
   mk("s3", "sample", "Dark jeans", "bottom", "denim blue", "slim", 2, ["casual", "weekend"]),
   mk("s4", "sample", "Grey chinos", "bottom", "grey", "regular", 3, ["casual", "work"]),
   mk("s5", "sample", "White sneakers", "shoes", "white", "regular", 2, ["casual", "weekend", "work"]),

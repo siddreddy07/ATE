@@ -7,9 +7,9 @@ interface Props {
 
 export function ErrorState({ message, onRetry }: Props) {
   return (
-    <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
-      <p className="text-lead text-destructive">{message}</p>
-      <Button variant="outline" onClick={onRetry}>
+    <div role="alert" className="my-12 border-l-4 border-brand py-2 pl-5">
+      <p className="display max-w-[18ch] text-[40px] lg:text-[64px]">{message}</p>
+      <Button variant="outline" size="lg" className="mt-6" onClick={onRetry}>
         Try again
       </Button>
     </div>

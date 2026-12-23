@@ -34,7 +34,7 @@ export function ChipGroup<T extends string | number>({ label, hint, options, val
           <ToggleGroupItem
             key={opt}
             value={String(opt)}
-            className="h-8 rounded-full px-2.5 text-xs font-medium sm:px-3 sm:text-[13px] capitalize transition-transform active:scale-95 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary"
+            className="h-9 rounded-full px-3.5 text-xs font-medium sm:px-3 sm:text-[13px] capitalize active:scale-[0.97] aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary"
           >
             {opt}
           </ToggleGroupItem>

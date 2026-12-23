@@ -45,9 +45,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  ATE design system (editorial)
-  Flat charcoal page, light type, colour only in the cards. Barlow Semi Condensed (road-sign, workwear feel) for everything except the wordmark and section titles, which are Ethnocentric,
-  plain section labels. Colour comes from the clothes, so the interface stays quiet.
+  ATE design system (men's lookbook)
+  Black, white and forged red. No cream or beige. Photos carry the colour. Sharp corners, hairlines, big left-aligned headlines.
+  Barlow Semi Condensed everywhere except the wordmark and section titles (Ethnocentric).
 */
 @theme inline {
   --font-heading: "Barlow Semi Condensed", system-ui, sans-serif;
@@ -55,9 +55,7 @@
   --font-brand: "Ethnocentric", "Barlow Semi Condensed", system-ui, sans-serif;
   --color-brand: var(--brand);
   --font-mono: "Barlow Semi Condensed", system-ui, sans-serif;
-  --color-peach: var(--peach);
-  --color-sand: var(--sand);
-  --color-faint: var(--faint);
+  --color-photo: var(--photo);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -81,13 +79,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
-  --radius-3xl: 28px;
-  --radius-4xl: 9999px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 4px;
 
   /* type scale: 13 / 16 / 20 / 36 / 72, plus the sticker number */
   --text-label: 13px;
@@ -103,33 +101,31 @@
 }
 
 :root {
-  --ink: #f2f1ee; /* type colour on the charcoal page */
-  --background: #1c1c1c;
-  --foreground: #f2f1ee;
-  --surface: #262626;
-  --panel: #262626;
-  --card: #262626;
-  --card-foreground: #f2f1ee;
-  --popover: #262626;
-  --popover-foreground: #f2f1ee;
-  --primary: #f2f1ee;
+  --ink: #f5f5f5; /* type colour on the black page */
+  --background: #0e0e0e;
+  --foreground: #f5f5f5;
+  --surface: #181818;
+  --panel: #181818;
+  --card: #181818;
+  --card-foreground: #f5f5f5;
+  --popover: #181818;
+  --popover-foreground: #f5f5f5;
+  --primary: #f5f5f5;
   --primary-foreground: #111111;
-  --secondary: #2e2e2e;
-  --secondary-foreground: #f2f1ee;
-  --muted: #2e2e2e;
-  --muted-foreground: #a9a9a5;
-  --accent: #2e2e2e;
-  --accent-foreground: #f2f1ee;
-  --destructive: #b3261e;
-  --border: rgba(255, 255, 255, 0.18);
-  --input: rgba(255, 255, 255, 0.3);
-  --ring: #f2f1ee;
-  --radius: 20px;
-  --brand: #c0392b; /* ATE forged red: wordmark only */
-  --brand-deep: #8f2418; /* gradient end, a shade darker so the shift stays subtle */
-  --peach: #f4e8dd;
-  --sand: #e3c8a4;
-  --faint: #6b6b67; /* inactive giant type, large text only */
+  --secondary: #242424;
+  --secondary-foreground: #f5f5f5;
+  --muted: #242424;
+  --muted-foreground: #a3a3a3;
+  --accent: #242424;
+  --accent-foreground: #f5f5f5;
+  --destructive: #ef6a5b;
+  --border: rgba(255, 255, 255, 0.16);
+  --input: rgba(255, 255, 255, 0.32);
+  --ring: #f5f5f5;
+  --radius: 4px;
+  --brand: #c0392b; /* ATE forged red */
+  --brand-deep: #8f2418;
+  --photo: #dadada; /* behind a photo while it loads */
 }
 
 @layer base {
@@ -171,7 +167,7 @@
   background-size: 250% 100%, 100% 100%, 100% 100%;
   background-repeat: no-repeat;
   background-position: 120% 0, 0 0, 0 0;
-  animation: gloss-sweep 4.5s ease-in-out 1s infinite;
+  animation: gloss-sweep 2.4s ease-in-out 1s 1 both;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -198,7 +194,7 @@
   background-size: 250% 100%, 100% 100%, 100% 100%;
   background-repeat: no-repeat;
   background-position: 120% 0, 0 0, 0 0;
-  animation: gloss-sweep 4.5s ease-in-out 1s infinite;
+  animation: gloss-sweep 2.4s ease-in-out 1s 1 both;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -206,31 +202,78 @@
     drop-shadow(0.056em 0.056em 0 #343842) drop-shadow(0.07em 0.07em 0 #262a32) drop-shadow(0.09em 0.11em 0.06em rgba(0, 0, 0, 0.55));
 }
 
-/* Fine print: mono, small, sentence case. */
+/* A hung tag swinging to rest, and a sticker popping in. */
+@theme {
+  --animate-swing: swing 0.9s ease-out;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes swing {
+    20% {
+      transform: rotate(11deg);
+    }
+    40% {
+      transform: rotate(-8deg);
+    }
+    60% {
+      transform: rotate(5deg);
+    }
+    80% {
+      transform: rotate(-2deg);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-swing,
+  .animate-pop,
+  .animate-marquee,
+  [class*="animate-swing"] {
+    animation: none !important;
+  }
+}
+
+/* Stickers bob gently so the pile feels alive. */
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility sticker-float {
+  animation: bob 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Headlines: heavy, tight and uppercase. */
+@utility display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Fine print: small, sentence case. */
 @utility mono {
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes sway {
-  20% {
-    transform: rotate(4deg);
-  }
-  45% {
-    transform: rotate(-3deg);
-  }
-  70% {
-    transform: rotate(1.5deg);
-  }
-  100% {
-    transform: rotate(0);
-  }
+  font-size: 14px;
+  line-height: 1.4;
 }
