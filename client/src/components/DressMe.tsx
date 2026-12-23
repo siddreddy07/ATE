@@ -56,7 +56,7 @@ export function DressMe({ say }: { say?: (line: string) => void }) {
       {look ? (
         <>
           <div key={occasion} className="mx-auto max-w-64 animate-pop sm:max-w-72">
-            <Look outfit={look.outfit} newItemId={look.buy.map((b) => b.id)} />
+            <Look outfit={look.outfit} newItemId={look.buy.map((b) => b._id)} />
           </div>
           <p className="text-[18px] leading-snug font-bold">
             To buy: {look.buy.map((b) => b.name.toLowerCase()).join(" and ")}.

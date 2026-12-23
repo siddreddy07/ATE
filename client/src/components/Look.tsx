@@ -7,7 +7,7 @@ export function Look({ outfit, newItemId }: { outfit: Outfit; newItemId?: string
   const piece = (item: Item, spot: string) => (
     <span className={`absolute block ${spot}`}>
       <Garment src={item.image_url} alt={item.name} />
-      {[newItemId].flat().includes(item.id) && <span className="absolute top-1 right-0 rotate-12 rounded-full bg-brand px-3 py-1 text-[12px] font-bold text-white">new</span>}
+      {[newItemId].flat().includes(item._id) && <span className="absolute top-1 right-0 rotate-12 rounded-full bg-brand px-3 py-1 text-[12px] font-bold text-white">new</span>}
     </span>
   )
   return (

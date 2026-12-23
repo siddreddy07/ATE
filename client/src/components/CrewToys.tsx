@@ -18,7 +18,7 @@ function Pieces({ items, on, onPick }: { items: Item[]; on: number; onPick: (i: 
   return (
     <ul className="flex flex-wrap justify-center gap-2">
       {items.map((item, i) => (
-        <li key={item.id}>
+        <li key={item._id}>
           <button type="button" aria-label={item.name} aria-pressed={i === on} onClick={() => onPick(i)} className={`block size-16 p-1 transition-[transform,opacity] duration-200 sm:size-20 ${i === on ? "scale-115 -rotate-6" : "opacity-45 hover:opacity-100"}`}>
             <Garment src={item.image_url} />
           </button>
@@ -37,11 +37,11 @@ export function SnapToy({ wardrobe, say }: { wardrobe: Item[]; say: Say }) {
   return (
     <div className="space-y-6">
       <div className="relative mx-auto h-[clamp(16rem,40vh,26rem)] max-w-md">
-        <div key={item.id} className="absolute inset-x-[18%] inset-y-[6%] animate-pop">
+        <div key={item._id} className="absolute inset-x-[18%] inset-y-[6%] animate-pop">
           <Garment src={item.image_url} alt={item.name} />
         </div>
         {tags.map((t, i) => (
-          <span key={item.id + t} style={{ animationDelay: `${120 + i * 90}ms` }} className={`absolute animate-pop rounded-full bg-white px-3 py-1.5 text-[14px] font-bold whitespace-nowrap text-black shadow-lg ${STICKERS[i]}`}>
+          <span key={item._id + t} style={{ animationDelay: `${120 + i * 90}ms` }} className={`absolute animate-pop rounded-full bg-white px-3 py-1.5 text-[14px] font-bold whitespace-nowrap text-black shadow-lg ${STICKERS[i]}`}>
             {t}
           </span>
         ))}
@@ -64,7 +64,7 @@ export function MatchToy({ picks, say }: { picks: Pick[]; say: Say }) {
   if (!pick) return null
   return (
     <div className="space-y-4 text-center">
-      <div key={pick.item.id} className="flex items-center justify-center gap-2 sm:gap-6">
+      <div key={pick.item._id} className="flex items-center justify-center gap-2 sm:gap-6">
         <span className="block h-44 w-1/2 max-w-64 -rotate-6 animate-pop sm:h-64">
           <Garment src={pick.item.image_url} alt={pick.item.name} />
         </span>

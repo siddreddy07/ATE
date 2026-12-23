@@ -32,10 +32,10 @@ export const useWardrobe = create<WardrobeState>()((set) => ({
   setItems: (items) => set({ items }),
   upsertItem: (item) =>
     set((s) =>
-      s.items.some((i) => i.id === item.id)
-        ? { items: s.items.map((i) => (i.id === item.id ? item : i)), result: null }
+      s.items.some((i) => i._id === item._id)
+        ? { items: s.items.map((i) => (i._id === item._id ? item : i)), result: null }
         : { items: [...s.items, item], result: null }
     ),
-  removeItem: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id), result: null })),
+  removeItem: (id) => set((s) => ({ items: s.items.filter((i) => i._id !== id), result: null })),
   setResult: (result) => set({ result }),
 }))

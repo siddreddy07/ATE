@@ -26,7 +26,7 @@ function Viewer({ outfits, newItemId, start, fallbackWhy }: { outfits: Outfit[];
 
   const outfit = outfits[current]
   const pieces = [outfit.top, outfit.bottom, outfit.shoes, outfit.layer].filter((p): p is Item => !!p)
-  const big = pieces.find((p) => p.id === focusId) ?? pieces.find((p) => p.id === newItemId) ?? pieces[0]
+  const big = pieces.find((p) => p._id === focusId) ?? pieces.find((p) => p._id === newItemId) ?? pieces[0]
 
   // Prev / Next: the big panel wipes away, the outfit changes, then the new one wipes in from the other side.
   function go(to: number, instant = false) {
@@ -93,19 +93,19 @@ function Viewer({ outfits, newItemId, start, fallbackWhy }: { outfits: Outfit[];
       <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_11rem] lg:grid-rows-1">
         <div ref={bigRef} className="relative min-h-0 overflow-hidden">
           <img src={big.image_url} alt={big.name} className="absolute inset-[3%] size-[94%] object-contain" />
-          {big.id === newItemId && <span className="absolute top-2 left-2 -rotate-12 rounded-full bg-brand px-4 text-[14px] leading-7 font-bold text-white">new</span>}
+          {big._id === newItemId && <span className="absolute top-2 left-2 -rotate-12 rounded-full bg-brand px-4 text-[14px] leading-7 font-bold text-white">new</span>}
         </div>
 
         <div className="flex min-h-0 flex-col gap-3">
           <ul ref={smallRef} className="flex flex-wrap content-start gap-2">
             {pieces.map((p) => (
-              <li key={p.id}>
+              <li key={p._id}>
                 <button
                   type="button"
                   aria-label={`Show ${p.name}`}
-                  aria-pressed={p.id === big.id}
-                  onClick={() => setFocusId(p.id)}
-                  className={`relative block size-[4.5rem] overflow-hidden rounded-full bg-white/10 transition-opacity sm:size-20 ${p.id === big.id ? "ring-2 ring-brand" : "opacity-60 hover:opacity-100"}`}
+                  aria-pressed={p._id === big._id}
+                  onClick={() => setFocusId(p._id)}
+                  className={`relative block size-[4.5rem] overflow-hidden rounded-full bg-white/10 transition-opacity sm:size-20 ${p._id === big._id ? "ring-2 ring-brand" : "opacity-60 hover:opacity-100"}`}
                 >
                   <img src={p.image_url} alt="" className="absolute inset-[12%] size-[76%] object-contain" />
                 </button>

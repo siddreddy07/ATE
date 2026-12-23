@@ -33,7 +33,7 @@ function Editor({ item, onSave, onDelete }: Omit<Props, "onClose"> & { item: Ite
         <ChipGroup label="Occasions" hint="pick 1 or more" options={OCCASIONS} value={draft.occasions} onChange={(v) => set("occasions", v)} multiple />
       </div>
       <DialogFooter>
-        <Button variant="ghost" className="-ml-2 px-3 text-[14px] text-destructive" onClick={() => onDelete(item.id)}>
+        <Button variant="ghost" className="-ml-2 px-3 text-[14px] text-destructive" onClick={() => onDelete(item._id)}>
           Remove photo
         </Button>
         <Button className="px-8" disabled={draft.occasions.length === 0} onClick={() => onSave(draft.source === "user" ? { ...draft, name: nameFromTags(draft) } : draft)}>
@@ -56,7 +56,7 @@ export function TagEditorDialog({ item, onSave, onDelete, onClose }: Props) {
           </div>
           <DialogDescription className="sr-only">Set category, colour, fit, formality and occasions.</DialogDescription>
         </DialogHeader>
-        {item && <Editor key={item.id} item={item} onSave={onSave} onDelete={onDelete} />}
+        {item && <Editor key={item._id} item={item} onSave={onSave} onDelete={onDelete} />}
       </DialogContent>
     </Dialog>
   )

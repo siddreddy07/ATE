@@ -3,7 +3,7 @@ import { photo } from "@/lib/photo"
 import type { Category, Fit, Item, Occasion } from "@/types"
 
 function piece(id: string, name: string, category: Category, colour: string, fit: Fit, formality: Item["formality"], occasions: Occasion[]): Item {
-  return { id, source: "catalog", name, category, colour, fit, formality, occasions, image_url: photo(id) }
+  return { _id: id, source: "catalog", name, category, colour, fit, formality, occasions, image_url: photo(id) }
 }
 
 export const catalog: Item[] = [

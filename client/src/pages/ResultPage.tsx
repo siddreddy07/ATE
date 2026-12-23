@@ -97,7 +97,7 @@ export default function ResultPage() {
         <Reveal>
         <section aria-label="Your top 3 picks" className="space-y-3">
           <SectionLabel>Your top 3 picks</SectionLabel>
-          <PickResult picks={picks} selected={selected} onSelect={setSelected} headline={<ResultHeadline key={best.item.id} pick={best} />} notes={<ResultNotes pick={best} onEdit={() => setAddOpen(true)} />} />
+          <PickResult picks={picks} selected={selected} onSelect={setSelected} headline={<ResultHeadline key={best.item._id} pick={best} />} notes={<ResultNotes pick={best} onEdit={() => setAddOpen(true)} />} />
         </section>
         </Reveal>
       ) : (
@@ -109,7 +109,7 @@ export default function ResultPage() {
           <SectionLabel note={`${items.length} of 8 pieces`}>Your wardrobe</SectionLabel>
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {items.map((item) => (
-              <li key={item.id} className="min-w-0">
+              <li key={item._id} className="min-w-0">
                 <ItemTile item={item} />
               </li>
             ))}

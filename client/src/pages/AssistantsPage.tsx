@@ -26,7 +26,7 @@ export default function AssistantsPage() {
   // Your own outfits when you have them. With none yet (say, no shoes), they borrow Match's picks, marked "new".
   const { outfits, newIds } = useMemo(() => {
     const own = allOutfitsFor(wardrobe)
-    return own.length ? { outfits: own, newIds: [] } : { outfits: picks.flatMap((p) => p.outfits), newIds: picks.map((p) => p.item.id) }
+    return own.length ? { outfits: own, newIds: [] } : { outfits: picks.flatMap((p) => p.outfits), newIds: picks.map((p) => p.item._id) }
   }, [wardrobe, picks])
 
   return (

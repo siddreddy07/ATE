@@ -19,7 +19,7 @@ const SPOTS = [
 // The top of Home: a headline over a pile of what you own, with the piece you're missing called out in the middle.
 export function Hero({ pick, wardrobe, onAdd }: { pick: Pick; wardrobe: Item[]; onAdd: () => void }) {
   const [wait] = useState(curtainDelay) // the top enters as the intro curtain lifts
-  const owned = wardrobe.filter((i) => ["s1", "s3", "s5", "s6"].includes(i.id))
+  const owned = wardrobe.filter((i) => ["s1", "s3", "s5", "s6"].includes(i._id))
   return (
     <section className="overflow-hidden px-4 pt-8 pb-4 text-center lg:pt-6">
       <Reveal delay={wait}>
@@ -31,7 +31,7 @@ export function Hero({ pick, wardrobe, onAdd }: { pick: Pick; wardrobe: Item[]; 
       <Reveal delay={wait + 0.1}>
         <div className="relative mx-auto mt-4 h-[380px] max-w-6xl sm:h-[500px] lg:h-[340px]">
           {owned.map((item, i) => (
-            <Drag key={item.id} className={`absolute h-[46%] lg:h-[62%] ${SPOTS[i]}`}>
+            <Drag key={item._id} className={`absolute h-[46%] lg:h-[62%] ${SPOTS[i]}`}>
               <div className="sticker-float size-full" style={{ animationDelay: `${i * -1.4}s` }}>
                 <Garment src={item.image_url} alt={item.name} />
               </div>

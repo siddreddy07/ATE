@@ -25,7 +25,7 @@ export const uploadItem = (sessionId: string, file: File): Promise<Item> => {
 export const updateItem = (sessionId: string, item: Item): Promise<Item> =>
   USE_MOCK
     ? Promise.resolve(item)
-    : http.patch<Item>(`/items/${item.id}`, { session_id: sessionId, ...item }).then((r) => r.data)
+    : http.patch<Item>(`/items/${item._id}`, { session_id: sessionId, ...item }).then((r) => r.data)
 
 export const deleteItem = (sessionId: string, id: string): Promise<void> =>
   USE_MOCK ? Promise.resolve() : http.delete(`/items/${id}`, { params: { session_id: sessionId } }).then(() => undefined)

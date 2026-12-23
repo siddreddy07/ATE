@@ -52,7 +52,7 @@ function allOutfits(items: Item[]): Outfit[] {
       for (const shoes of ofCategory(items, "shoes")) {
         if (!isGoodOutfit([top, bottom, shoes])) continue
         const layer = ofCategory(items, "layer").find((l) => isGoodOutfit([top, bottom, shoes, l]) && layerFits(top, bottom, l))
-        const combo_key = [top, bottom, shoes].map((i) => i.id).sort().join("|")
+        const combo_key = [top, bottom, shoes].map((i) => i._id).sort().join("|")
         const occasions = top.occasions.filter((o) => bottom.occasions.includes(o) && shoes.occasions.includes(o))
         outfits.push({ combo_key, top, bottom, shoes, layer, occasions })
       }
@@ -75,7 +75,7 @@ export function recommendFor(wardrobe: Item[]): Recommendation {
     if (gaps.length === 1 && candidate.category !== gaps[0]) continue
 
     // Distinct outfits (by item ids) that use this piece with the user's own clothes.
-    const outfits = allOutfits([...wardrobe, candidate]).filter((o) => [o.top, o.bottom, o.shoes].some((p) => p.id === candidate.id))
+    const outfits = allOutfits([...wardrobe, candidate]).filter((o) => [o.top, o.bottom, o.shoes].some((p) => p._id === candidate._id))
     if (outfits.length > 0) picks.push({ item: candidate, adds: outfits.length, outfits: outfits.slice(0, 3) })
   }
 
@@ -107,7 +107,7 @@ export function dressFor(wardrobe: Item[], occasion: Occasion): { look: { outfit
   const set = find(suits)
   if (set) {
     const [top, bottom, shoes] = set
-    const combo_key = set.map((i) => i.id).sort().join("|")
+    const combo_key = set.map((i) => i._id).sort().join("|")
     return { look: { outfit: { combo_key, top, bottom, shoes, occasions: [occasion] }, buy: set.filter((i) => i.source === "catalog") }, untagged: [] }
   }
   const possible = find(() => true)

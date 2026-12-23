@@ -28,10 +28,10 @@ export function PickResult({ picks, selected, onSelect, headline, notes }: Props
       </div>
       <div className="min-w-0 self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
         {!headline && <h3 className="display mb-4 text-[24px] lg:text-[32px]">With the {best.item.name.toLowerCase()}</h3>}
-        <OutfitTags key={best.item.id} outfits={best.outfits} newItemId={best.item.id} fallbackWhy={whyTemplate} onOpen={setOpenOutfit} />
+        <OutfitTags key={best.item._id} outfits={best.outfits} newItemId={best.item._id} fallbackWhy={whyTemplate} onOpen={setOpenOutfit} />
       </div>
       {notes && <div className="lg:col-start-1">{notes}</div>}
-      <OutfitDialog outfits={best.outfits} newItemId={best.item.id} index={openOutfit} onClose={() => setOpenOutfit(null)} fallbackWhy={whyTemplate} />
+      <OutfitDialog outfits={best.outfits} newItemId={best.item._id} index={openOutfit} onClose={() => setOpenOutfit(null)} fallbackWhy={whyTemplate} />
     </div>
   )
 }

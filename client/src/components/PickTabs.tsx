@@ -17,7 +17,7 @@ export function PickTabs({ picks, selected, onSelect }: Props) {
       {picks.map((p, i) => {
         const on = i === selected
         return (
-          <li key={p.item.id}>
+          <li key={p.item._id}>
             <button type="button" aria-pressed={on} onClick={() => onSelect(i)} className="group flex h-full w-full flex-col items-center text-center">
               <span className={`block h-20 w-full transition-[transform,opacity] duration-200 ease-out sm:h-32 ${on ? "scale-105" : `scale-90 opacity-45 group-hover:opacity-100 ${TILT[i]}`}`}>
                 <Garment src={p.item.image_url} />

@@ -8,7 +8,7 @@ export type Occasion = (typeof OCCASIONS)[number]
 export type Source = "catalog" | "sample" | "user"
 
 export interface Item {
-  id: string
+  _id: string
   source: Source
   name: string
   category: Category

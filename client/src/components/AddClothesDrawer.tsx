@@ -41,7 +41,7 @@ export function AddClothesDrawer() {
   const [dragging, setDragging] = useState(false)
 
 
-  const editing = items.find((i) => i.id === editingId) ?? null
+  const editing = items.find((i) => i._id === editingId) ?? null
   const full = items.length + uploading >= MAX_ITEMS
   // One piece is enough to get dressed for an occasion; a week of outfits needs a top and a bottom.
   const ready = items.length > 0
@@ -66,7 +66,7 @@ export function AddClothesDrawer() {
       try {
         const item = await uploadItem(sessionId, file)
         upsertItem(item)
-        setEditingId(item.id) // manual tagging for now; AI pre-fill comes in a later phase
+        setEditingId(item._id) // manual tagging for now; AI pre-fill comes in a later phase
       } catch {
         toast.error(`Couldn't upload ${file.name}. Try again.`)
       } finally {
@@ -155,12 +155,12 @@ export function AddClothesDrawer() {
               const next = !full && i === items.length + uploading
               return (
                 // The top border of every place joins up into the rail.
-                <li key={item?.id ?? i} className="relative min-w-0 border-t-4 border-neutral-500 px-1">
+                <li key={item?._id ?? i} className="relative min-w-0 border-t-4 border-neutral-500 px-1">
                   <div className="-mt-1.5">
                     <Hanger swing={!!item}>
                       {item ? (
                         <>
-                          <button type="button" aria-label={`Edit ${item.name}`} onClick={() => setEditingId(item.id)} className="-mt-1 block aspect-square w-full p-1 transition-transform duration-200 hover:-rotate-3">
+                          <button type="button" aria-label={`Edit ${item.name}`} onClick={() => setEditingId(item._id)} className="-mt-1 block aspect-square w-full p-1 transition-transform duration-200 hover:-rotate-3">
                             <Garment src={item.image_url} alt={item.name} />
                           </button>
                           <span className="block w-full truncate text-center text-[12px] font-bold sm:text-[14px]" title={item.name}>
@@ -185,7 +185,7 @@ export function AddClothesDrawer() {
                     <button
                       type="button"
                       aria-label={`Remove ${item.name}`}
-                      onClick={() => void remove(item.id)}
+                      onClick={() => void remove(item._id)}
                       className="absolute top-6 right-0 grid size-7 place-items-center rounded-full bg-white text-black transition-colors after:absolute after:-inset-2 hover:bg-brand hover:text-white sm:size-8"
                     >
                       <X className="size-4" strokeWidth={3} aria-hidden />
