@@ -24,7 +24,7 @@ const NEEDS = [
 function Hanger({ children, swing }: { children: React.ReactNode; swing?: boolean }) {
   return (
     <div className={cn("flex origin-top flex-col items-center", swing && "animate-swing")}>
-      <svg aria-hidden viewBox="0 0 80 34" className="h-9 w-full max-w-24 fill-none stroke-neutral-400" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden viewBox="0 0 80 34" className="h-6 w-full max-w-16 fill-none stroke-neutral-400" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M36 9c0-4 2-6 5-6s5 2 5 5c0 4-6 4-6 9v2L75 30c2 1 1 3-1 3H6c-2 0-3-2-1-3L40 19" />
       </svg>
       {children}
@@ -86,6 +86,8 @@ export function AddClothesDrawer() {
   }
 
   const hello = !items.length ? "Show me anything. Even one piece." : pair ? "That's enough. Go find it." : "I can dress that. More pieces, more outfits."
+  // One rail of four, and a second once the first fills up.
+  const places = items.length + uploading >= 4 ? MAX_ITEMS : 4
 
   // Close the drawer and open a page.
   const go = (path: string) => {
@@ -105,37 +107,37 @@ export function AddClothesDrawer() {
 
   return (
     <Drawer open={addOpen} onOpenChange={setAddOpen} showSwipeHandle>
-      <DrawerContent className="mx-auto max-w-lg lg:max-w-3xl">
-        <DrawerHeader className="gap-3 px-4 pt-1 pb-3 text-left">
-          <div className="flex items-center gap-3">
-            <BlocksAvatar name="Snap" avatar="blocks/bright-eyed" size={64} shape="auto" motion="auto" interactive title="Snap" className="size-12 shrink-0 sm:size-16" />
-            <p aria-live="polite" className="relative rounded-2xl bg-white px-4 py-2 text-[15px] leading-snug font-bold text-black">
-              <span aria-hidden className="absolute top-1/2 -left-1.5 size-3 -translate-y-1/2 rotate-45 bg-white" />
+      <DrawerContent className="mx-auto max-w-md">
+        <DrawerHeader className="gap-1 px-4 pt-1 pb-3 text-left">
+          <div className="mb-1 flex items-center gap-2">
+            <BlocksAvatar name="Snap" avatar="blocks/bright-eyed" size={36} shape="auto" motion="auto" interactive title="Snap" className="size-9 shrink-0" />
+            <p aria-live="polite" className="relative rounded-xl bg-white px-3 py-1.5 text-[13px] leading-snug font-bold text-black">
+              <span aria-hidden className="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rotate-45 bg-white" />
               {uploading ? "Got it, hanging it up." : hello}
             </p>
           </div>
-          <DrawerTitle className="display text-left text-[clamp(30px,7.5vw,48px)]">What clothes do you already own?</DrawerTitle>
-          <DrawerDescription className="text-left text-[14px] text-muted-foreground">A top and a bottom is enough to start. Photos are deleted after 24 hours.</DrawerDescription>
-          <ul className="flex flex-wrap gap-2">
+          <DrawerTitle className="display text-left text-[24px]">Your clothes</DrawerTitle>
+          <DrawerDescription className="text-left text-[13px] text-muted-foreground">A top and a bottom is enough to start. Photos are deleted after 24 hours.</DrawerDescription>
+          <ul className="mt-2 flex flex-wrap items-center gap-1.5">
             {NEEDS.map((n) => {
               const has = items.some((i) => i.category === n.category)
               return (
-                <li key={n.category} className={cn("flex items-center gap-1 rounded-full px-3 py-1 text-[13px] font-bold transition-colors duration-200", has ? "-rotate-2 bg-brand text-white" : "bg-white/10 text-muted-foreground")}>
-                  {has && <Check className="size-3.5" strokeWidth={3.5} aria-hidden />}
+                <li key={n.category} className={cn("flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold transition-colors duration-200", has ? "bg-brand text-white" : "bg-white/10 text-muted-foreground")}>
+                  {has && <Check className="size-3" strokeWidth={3.5} aria-hidden />}
                   {n.label}
                   <span className="sr-only">{has ? "added" : "not added yet"}</span>
                 </li>
               )
             })}
-            <li className="ml-auto text-[15px] font-bold tabular-nums">
+            <li className="ml-auto text-[13px] font-bold tabular-nums">
               {items.length}/{MAX_ITEMS}
             </li>
           </ul>
         </DrawerHeader>
 
-        {/* The closet: eight places on two or one rails. Photos can be dropped anywhere on it. */}
+        {/* The closet. Photos can be dropped anywhere on it. */}
         <div
-          className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-4 transition-colors duration-150", dragging && "bg-brand/20")}
+          className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1 transition-colors duration-150", dragging && "bg-brand/20")}
           onDragOver={(e) => {
             e.preventDefault()
             setDragging(true)
@@ -148,8 +150,8 @@ export function AddClothesDrawer() {
           }}
         >
           <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => void onFiles(e.target.files)} />
-          <ul className="grid grid-cols-4 gap-y-5">
-            {Array.from({ length: MAX_ITEMS }, (_, i) => {
+          <ul className="grid grid-cols-4 gap-y-3">
+            {Array.from({ length: places }, (_, i) => {
               const item = items[i]
               const loading = !item && i < items.length + uploading
               const next = !full && i === items.length + uploading
@@ -160,10 +162,10 @@ export function AddClothesDrawer() {
                     <Hanger swing={!!item}>
                       {item ? (
                         <>
-                          <button type="button" aria-label={`Edit ${item.name}`} onClick={() => setEditingId(item._id)} className="-mt-1 block aspect-square w-full p-1 transition-transform duration-200 hover:-rotate-3">
+                          <button type="button" aria-label={`Edit ${item.name}`} onClick={() => setEditingId(item._id)} className="block aspect-square w-full max-w-20 p-0.5 transition-transform duration-200 hover:-rotate-3">
                             <Garment src={item.image_url} alt={item.name} />
                           </button>
-                          <span className="block w-full truncate text-center text-[12px] font-bold sm:text-[14px]" title={item.name}>
+                          <span className="block w-full truncate text-center text-[11px] font-bold" title={item.name}>
                             {item.name}
                           </span>
                         </>
@@ -171,13 +173,13 @@ export function AddClothesDrawer() {
                         <button
                           type="button"
                           onClick={() => fileRef.current?.click()}
-                          className="mt-2 flex aspect-square w-full max-w-28 -rotate-6 flex-col items-center justify-center gap-0.5 rounded-full bg-brand text-[11px] leading-tight font-bold text-white uppercase transition-transform duration-200 hover:scale-105 hover:rotate-3 active:scale-95 sm:text-[13px]"
+                          className="mt-1 flex aspect-square w-full max-w-18 -rotate-6 flex-col items-center justify-center rounded-full bg-brand text-[10px] leading-tight font-bold text-white uppercase transition-transform duration-200 hover:scale-105 hover:rotate-3 active:scale-95"
                         >
-                          <Camera className="size-6 sm:size-7" strokeWidth={2.25} aria-hidden />
+                          <Camera className="size-5" strokeWidth={2.25} aria-hidden />
                           Add photo
                         </button>
                       ) : (
-                        <span aria-label={loading ? "Uploading" : undefined} className={cn("mt-2 block aspect-square w-full max-w-28 rounded-full", loading && "animate-pulse bg-white/15")} />
+                        <span aria-label={loading ? "Uploading" : undefined} className={cn("mt-1 block aspect-square w-full max-w-18 rounded-full", loading && "animate-pulse bg-white/15")} />
                       )}
                     </Hanger>
                   </div>
@@ -186,23 +188,22 @@ export function AddClothesDrawer() {
                       type="button"
                       aria-label={`Remove ${item.name}`}
                       onClick={() => void remove(item._id)}
-                      className="absolute top-6 right-0 grid size-7 place-items-center rounded-full bg-white text-black transition-colors after:absolute after:-inset-2 hover:bg-brand hover:text-white sm:size-8"
+                      className="absolute top-4 right-0 grid size-6 place-items-center rounded-full bg-white text-black transition-colors after:absolute after:-inset-2 hover:bg-brand hover:text-white"
                     >
-                      <X className="size-4" strokeWidth={3} aria-hidden />
+                      <X className="size-3.5" strokeWidth={3} aria-hidden />
                     </button>
                   )}
                 </li>
               )
             })}
           </ul>
-          <p className="mt-4 hidden text-center text-[14px] text-muted-foreground lg:block">You can also drag photos onto the rail.</p>
         </div>
 
-        <DrawerFooter className="grid grid-cols-2 gap-3">
-          <Button size="lg" variant="brand" disabled={!ready} onClick={() => go("/result")}>
+        <DrawerFooter className="grid grid-cols-2 gap-2">
+          <Button size="lg" variant="brand" className="h-11 text-[14px]" disabled={!ready} onClick={() => go("/result")}>
             Find my missing piece
           </Button>
-          <Button size="lg" variant="outline" disabled={!pair} onClick={() => go("/staples")}>
+          <Button size="lg" variant="outline" className="h-11 text-[14px]" disabled={!pair} onClick={() => go("/staples")}>
             All staples
           </Button>
         </DrawerFooter>
