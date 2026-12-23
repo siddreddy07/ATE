@@ -1,93 +1,104 @@
-# Staple backend plan
+# ATE backend plan
 
-Source: `../project.md` (API, engine rules, data model). Scope: `server/` only. Keep the code plain: small files, no clever abstractions.
+The server keeps the user's clothes, decides which outfits work, and tells the app which new piece to buy.
+
+Full product rules: `../project.md`. The app's types: `../client/src/types.ts`. Scope: `server/` only. Keep it simple: small files, plain JavaScript.
 
 ## Where we are
-Done and checked by running it (server started, curl calls made):
-- Express 5 server in plain JavaScript (ES modules), started with `npm start` or `npm run dev` (restarts on file changes).
-- Runs on port **8080** (`PORT` env var overrides).
-- Connects to local **MongoDB** with mongoose before it starts listening. If Mongo is down, it prints the error and exits.
-- CORS allows only the client at `http://localhost:5173`.
-- All API routes are mounted under `/api`. Only the health check works; the rest answer `501 Not built yet`.
-- Four Mongoose models exist (User, Session, Item, RejectedCombo) but nothing uses them yet.
+- Works: the server starts, connects to MongoDB and answers `GET /api/health`.
+- Written but not used yet: the database models (User, Session, Item, RejectedCombo) and a shopping search service (`services/productSearch.service.js`).
+- Not built: everything else. The other routes answer "Not built yet".
 
-Not done: no real route logic, no validation, no engine, no seed script, no AI, no upload handling, no tests.
+Run it: `npm run dev` (port 8080). MongoDB must be running. Settings and keys go in `.env`; `.env.example` lists them.
 
-## Files
-```
-server/
-  package.json
-  src/
-    server.js             app setup: cors, json, /api routes, connectDB, listen
-    config/db.js          connectDB() using mongoose
-    models/
-      item.model.js          Item schema + model
-      rejectedCombo.model.js RejectedCombo schema + model
-      user.model.js          User schema + model
-      session.model.js       Session schema + model (TTL expiry)
-    services/
-      productSearch.service.js  shopping search with in-memory cache and a daily call cap
-    routes/
-      index.js            mounts the routes below, plus GET /health
-      items.js            POST /, PATCH /:id, DELETE /:id  (501 for now)
-      recommend.js        POST /                           (501 for now)
-      combos.js           POST /reject                     (501 for now)
-```
-File naming: models are `name.model.js`. Each model file holds its schema and the model built from it.
-
-## Config
-| Env var | Default | Use |
+## Decide first
+| Question | Today | Suggestion |
 | --- | --- | --- |
-| `PORT` | `8080` | server port |
-| `MONGODB_URI` | `mongodb://127.0.0.1:27017/staple` | database |
-| `BRIGHTDATA_API_KEY` | none | key for the product search (Bright Data SERP API, Google Shopping). Put it in `.env` yourself |
-| `BRIGHTDATA_SERP_ZONE` | none | name of your Bright Data SERP API zone |
-| `BRIGHTDATA_COUNTRY` | `in` | country the product search runs from (India only for now) |
-| `SEARCH_DAILY_LIMIT` | `100` | most real search API calls per day |
-| `SEARCH_CACHE_DAYS` | `7` | how long a cached search is reused |
-| `SEARCH_RESULTS_PER_CALL` | `20` | products asked for per call |
+| Who owns an item? | The item model has `userId`; the app only sends `session_id` | Store `session_id` on the item. There is no login. |
+| Where does the session id come from? | The app makes a random one; the session model expects a database id | Use the app's id as the session's `_id`. |
+| How long is data kept? | Sessions 30 days; `project.md` says 24 hours | 24 hours for the user's items and photos. |
+| Where do uploaded photos go? | Nowhere yet. `project.md` says Supabase, but we use MongoDB | A private folder on the server for the demo. |
+| Is a rejected outfit hidden for everyone? | Not decided | For everyone, protected by `STYLIST_KEY`. |
 
-`npm start` and `npm run dev` read `.env` if it exists (`--env-file-if-exists`). `.env.example` lists the variables. When secrets arrive (`STYLIST_KEY`, AI key), add a `.env.example` and never commit `.env`.
+## Data
+Every record uses `_id`, in the database and in the app.
 
-## Routes today
-| Method and path | Status |
+**Item**
+| Field | Allowed |
 | --- | --- |
-| `GET /api/health` | works, returns `{ ok: true }` |
-| `POST /api/items` | 501, will take a photo and return tags |
-| `PATCH /api/items/:id` | 501, will edit tags |
-| `DELETE /api/items/:id` | 501, will remove an item |
-| `POST /api/recommend` | 501, will return top 3 picks with outfits |
-| `POST /api/combos/reject` | 501, will be protected by `STYLIST_KEY` |
+| `_id` | set by the database |
+| `source` | `catalog` (can be bought), `sample` (demo wardrobe), `user` (uploaded) |
+| `name` | text |
+| `category` | `top`, `bottom`, `shoes`, `layer` |
+| `colour` | lowercase text |
+| `fit` | `slim`, `regular`, `relaxed`, `oversized` |
+| `formality` | 1 (very casual) to 5 (very formal) |
+| `occasions` | any of `casual`, `work`, `weekend`, `formal`, `date`, `night` |
+| `image_url` | where the photo is |
+| `purchase_url` | optional, only for a real product (to add to the model) |
 
-## Models
-**Schema** is the blueprint (fields and rules). **Model** is built from it and is what routes call (`Item.find()`, `Item.create()`).
+**Outfit**: `combo_key` (the item `_id`s sorted and joined with `|`), `top`, `bottom`, `shoes`, optional `layer`, `why`, `occasions`.
 
-- `User` (collection `users`): all optional, only if the user provides them: `name`, `gender` (M, F), `preferredFit`, `usualOccasions`, `favouriteColours`, `avoidColours`, plus timestamps. Owns the items.
-- `Session` (collection `sessions`): `userId` (refs `User`, indexed), default MongoDB `_id`, which the browser keeps as its session id. `expiresAt` (TTL index, 30 days from creation, MongoDB deletes the session after it) plus timestamps. Expiry removes only the session; the user and their items stay.
-- `Item` (collection `items`): `source` (catalog, sample, user), `userId` (indexed, refs `User`, user items only), `name`, `category` (top, bottom, shoes, layer), `colour`, `fit` (slim, regular, relaxed, oversized), `formality` (1 to 5), `occasions` (array), `image_url`.
-- `RejectedCombo` (collection `rejectedcombos`): `combo_key`, unique (sorted item ids joined with `|`).
-- Both use `timestamps: true`, so `createdAt` and `updatedAt` are added automatically.
+**Pick** (a piece to buy): `item`, `adds` (how many new outfits), `outfits` (up to 3 examples).
 
-## Differences from project.md
-- **Mongo, not Supabase.** project.md says Supabase (Postgres + Storage, SQL migrations, RLS). We chose local MongoDB with Mongoose, so there are no migrations and no service role key. The image storage question is open (see below).
-- **`_id`, not `id`.** Mongo documents have `_id`. The client uses `id` and `combo_key` built from ids, so the API must return `id` (map `_id` to `id`).
-- **`createdAt`, not `created_at`.** Nothing reads it yet.
-- Packages installed but not used yet: `zod` (input validation), `ai` (Vercel AI SDK, tagging and "why" lines).
+**Recommendation**: `picks` (top 3), `missing` (categories to add first).
 
-## Next steps (in order)
-1. **Outfit engine** in `src/engine/`: pure functions, no AI, no database, with Vitest tests first (empty wardrobe, missing category, formality clash, two loud colours, duplicate item, rejected combo, tie order). Same rules as project.md and the client's `mockEngine.ts`.
-   - Also build in the fixes from `client/FRONTEND_PLAN.md`: a missing category gets a small set of suggested pieces paired one to one (a shoe is not reused under a second bottom), and shown outfits do not repeat a single piece when there is another choice.
-2. **Seed script**: about 60 catalog items and 6 sample items into `items`, with credited free-licence images (`seed/CREDITS.md`).
-3. **Items routes**: zod validation, the session check on every read, edit and delete (the browser sends its session id, the server looks up the session and uses its `userId`), then `GET /api/outfits?session_id=` (the client plan expects it).
-4. **`POST /api/recommend`**: reads the session's items plus the catalog, runs the engine, returns the `Recommendation` shape from the client's `src/types.ts` (`picks` with `adds` and `outfits`). The number is the engine's count, never a model's.
-5. **Combos reject**: `STYLIST_KEY` check, store in `RejectedCombo`, engine skips rejected keys.
-6. **Upload**: images only, max 5 MB, resize to about 1024px, strip EXIF. Needs a decision on where photos live now that Supabase Storage is out (local disk for the demo, or a bucket later).
-7. **AI**: tagging a photo into the zod schema (manual defaults if it fails or there is no key), and one "why" line per outfit cached by `combo_key`. Check the provider's current docs before choosing a model.
-8. **Limits and cleanup**: rate limit uploads and AI calls per IP, a daily AI cap from an env var, delete user items and photos after 24 hours (a Mongo TTL index on `createdAt` can do the items; photos need a job).
-9. **Wire the client**: set `VITE_API_URL=http://localhost:8080/api`, then delete the client's `mockEngine.ts`, `catalog.ts` and the `items` argument of `recommend()`.
+## Routes
+| Route | The app sends | The server returns |
+| --- | --- | --- |
+| `GET /api/health` | nothing | `{ ok: true }` |
+| `GET /api/items` | `?session_id=` | the user's items |
+| `POST /api/items` | photo and `session_id` (form fields `photo`, `session_id`) | the new item with its tags |
+| `PATCH /api/items/:_id` | `session_id` and the changed fields | the updated item |
+| `DELETE /api/items/:_id` | `?session_id=` | nothing |
+| `POST /api/recommend` | `{ session_id }` | a recommendation |
+| `GET /api/outfits` | `?session_id=` | every outfit from the user's items |
+| `POST /api/dress-me` | `{ session_id, occasion }` | one outfit and the pieces to buy |
+| `POST /api/combos/reject` | `combo_key` and the stylist key | nothing |
+
+`GET /api/outfits` and `POST /api/dress-me` have no route file yet. The app does not call `dress-me` or `GET /api/items` yet.
+
+Every item route checks that the item belongs to the session. Check every input with `zod`.
+
+## Outfit rules
+No AI here. The same clothes always give the same answer. The app already does this in `client/src/lib/mockEngine.ts`: copy its behaviour.
+
+**An outfit works when**
+- it has a top, a bottom and shoes (a layer is optional)
+- there is at most one bright colour family. Black, white, grey, navy, beige, cream, brown, olive and denim blue go with anything
+- formality differs by 1 at most
+- all pieces share at least one occasion
+- a layer is not slimmer than the top, and not oversized over a slim top and bottom
+- it has not been rejected
+
+**Picking what to buy**
+- `adds` counts only outfits that use the new piece with the user's own clothes. A layer never adds to the count, and layers are not picked.
+- Do not suggest a piece the user already has (same category, colour and fit).
+- One of top, bottom or shoes missing: suggest only that. Two or more missing: no picks and no numbers; return `missing`.
+- Most outfits first, then most occasions, then neutral colours.
+
+**Dress me**: for two or more missing categories. Use the user's pieces where possible, take the rest from the catalog, show no number. If nothing works, say why.
+
+## AI (only two jobs)
+1. Read a photo and fill in the tags. If it fails or there is no key, the user fills them in.
+2. Write one short "why it works" line per outfit (under 15 words). If it fails, use a standard sentence.
+
+AI never decides whether an outfit works and never produces a number.
+
+## Build order
+1. **Outfit rules** in `src/engine/`, with tests first: empty wardrobe, missing category, formality clash, two bright colours, duplicate item, rejected outfit, tied picks.
+2. **Starting data**: a script that loads about 60 catalog items and 6 sample items. Start from the photos in `client/public/garments`. Record every photo's source and licence.
+3. **Items routes**, with the session check.
+4. **Recommend, outfits and dress-me** routes.
+5. **Photo upload**: images only, 5 MB at most, resize to about 1024px, remove location data.
+6. **AI** tags and "why" lines.
+7. **Reject route**, limits on uploads and AI calls, delete old items and photos.
+8. **Connect the app**: set `VITE_API_URL=http://localhost:8080/api`, send the form field and routes above, keep the session id in `sessionStorage`, then delete the app's stand-in files (`mockApi.ts`, `mockEngine.ts`, `catalog.ts`).
+
+Also test: week planning, dress-me, catalog entries, one session cannot see another's items, and AI failing.
 
 ## Rules
-- Run it before saying it works. Small commits, one concern each.
-- No new dependency without a one-line reason.
-- Validate every input with zod. Secrets only in `.env`.
-- If a rule in project.md produces silly outfits, show examples and propose a change. Don't change it silently.
+- Run it before saying it works. Small commits.
+- No new package without a one-line reason.
+- Keys only in `.env`, never committed.
+- Ask before deploying or creating anything outside this computer.
