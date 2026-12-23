@@ -6,6 +6,7 @@ import AllStaplesPage from "@/pages/AllStaplesPage"
 import { AteLoader } from "@/components/states/AteLoader"
 import CreditsPage from "@/pages/CreditsPage"
 import HomePage from "@/pages/HomePage"
+import ProfilePage from "@/pages/ProfilePage"
 import ResultPage from "@/pages/ResultPage"
 
 // Loaded on demand: it is the one page with all the toys.
@@ -28,6 +29,7 @@ export default function App() {
             }
           />
           <Route path="stylist" element={<Navigate to="/assistants" replace />} />
+          <Route path="profile" element={<ProfilePage />} />
           <Route path="credits" element={<CreditsPage />} />
         </Route>
       </Routes>

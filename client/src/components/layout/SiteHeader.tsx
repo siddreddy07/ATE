@@ -1,10 +1,9 @@
 import { Plus } from "lucide-react"
 import type { ReactNode } from "react"
-import { Link, NavLink } from "react-router"
+import { NavLink } from "react-router"
 
+import { AccountMenu } from "@/components/AccountMenu"
 import { Wordmark } from "@/components/layout/Wordmark"
-import { UserAvatar } from "@/components/UserAvatar"
-import { currentUser } from "@/data/user"
 import { useWardrobe } from "@/store/useWardrobe"
 import { cn } from "@/lib/utils"
 
@@ -46,10 +45,7 @@ export function SiteHeader() {
         <span className="pointer-events-auto">
           <Wordmark />
         </span>
-        <Link to="/assistants" className="pointer-events-auto flex items-center gap-2.5">
-          <span className="text-[15px] leading-none font-bold">{currentUser.name}</span>
-          <UserAvatar size={40} />
-        </Link>
+        <AccountMenu />
       </div>
 
       <div className="relative h-[74px] lg:h-24">
