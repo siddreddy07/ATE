@@ -29,3 +29,5 @@ Thumbs.db
 
 # Planning notes stay local
 client/FRONTEND_PLAN.md
+client/design-plans/
+client/plans/
