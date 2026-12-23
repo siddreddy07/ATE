@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal"
 import { OutfitDialog } from "@/components/OutfitDialog"
 import { EmptyState } from "@/components/states/EmptyState"
 import { ErrorState } from "@/components/states/ErrorState"
-import { LoadingState } from "@/components/states/LoadingState"
+import { AteLoader } from "@/components/states/AteLoader"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { allOutfits } from "@/lib/api"
@@ -83,7 +83,7 @@ export default function AllStaplesPage() {
   if (!outfits) {
     return (
       <Container>
-        <LoadingState />
+        <AteLoader label="Reading your clothes" className="min-h-[70svh]" />
       </Container>
     )
   }

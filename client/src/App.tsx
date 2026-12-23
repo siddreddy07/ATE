@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 
 import { AppShell } from "@/components/layout/AppShell"
 import AllStaplesPage from "@/pages/AllStaplesPage"
-import { LoadingState } from "@/components/states/LoadingState"
+import { AteLoader } from "@/components/states/AteLoader"
 import CreditsPage from "@/pages/CreditsPage"
 import HomePage from "@/pages/HomePage"
 import ResultPage from "@/pages/ResultPage"
@@ -22,7 +22,7 @@ export default function App() {
           <Route
             path="assistants"
             element={
-              <Suspense fallback={<LoadingState />}>
+              <Suspense fallback={<AteLoader label="Getting your crew together" className="min-h-svh" />}>
                 <AssistantsPage />
               </Suspense>
             }

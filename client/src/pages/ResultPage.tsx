@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal"
 import { SectionLabel } from "@/components/SectionLabel"
 import { EmptyState } from "@/components/states/EmptyState"
 import { ErrorState } from "@/components/states/ErrorState"
-import { LoadingState } from "@/components/states/LoadingState"
+import { AteLoader } from "@/components/states/AteLoader"
 import { ItemTile } from "@/components/ItemTile"
 import { ResultHeadline } from "@/components/ResultHeadline"
 import { ResultNotes } from "@/components/ResultNotes"
@@ -69,7 +69,7 @@ export default function ResultPage() {
   if (!result) {
     return (
       <Container>
-        <LoadingState />
+        <AteLoader label="Reading your clothes" className="min-h-[70svh]" />
       </Container>
     )
   }
